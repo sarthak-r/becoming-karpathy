@@ -1,5 +1,7 @@
 # becoming_karpathy
 
+disclaimer : this website is end to end AI vibe coded, so no guarantees on the authenticity of any details.   
+
 A field guide to **how Andrej Karpathy thinks** — built as a small, static, offline HTML site.
 
 Not his biography. Not a reading list. This is a teardown of the *cognition*: the small set of
@@ -77,9 +79,3 @@ next expansions:
 - **Career-as-case-study** pages (CS231n, Tesla Autopilot, OpenAI, Eureka Labs) reverse-engineered
   through the primitives.
 - His **timeline of predictions**, scored against what happened.
-
-It's a living document — corrections and better sources make it sharper.
-
----
-
-*Built from Karpathy's own words. Go read the originals: [karpathy.ai](https://karpathy.ai/).*
