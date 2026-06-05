@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>His Mental Models of AI — Becoming Karpathy</title>
+<meta name="description" content="Andrej Karpathy's worldview on AI — Software 3.0, the LLM-as-OS, lossy compression, ghosts not animals, the autonomy slider, the march of nines — shown as the predictable outputs of his thinking primitives, each traced back to the move that produced it." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html" aria-current="page">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">What he believes · the outputs</p>
+    <h1>His Mental Models of <em>AI</em></h1>
+    <p class="lede">
+      These are the headline beliefs — Software 3.0, the LLM as an operating system, ghosts
+      instead of animals, the march of nines. It's tempting to file them as hot takes. They
+      aren't. Each one is the <strong>predictable output</strong> of a primitive on the
+      <a href="mental-os.html">Mental OS</a> page — run the same move on the question
+      <em>"what are these things, really?"</em> and you get these answers out the other side.
+      For every belief below, we name the move that produced it.
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>Eight beliefs · and the move behind each</h4>
+      <ol>
+        <li><a href="#software-3">Software 1.0 → 2.0 → 3.0</a></li>
+        <li><a href="#llm-os">The LLM is the kernel of a new OS</a></li>
+        <li><a href="#lossy">The weights are a lossy zip — so hallucination is the default</a></li>
+        <li><a href="#ghosts">We're summoning ghosts, not building animals</a></li>
+        <li><a href="#psychology">LLM psychology: jagged, amnesiac, gullible</a></li>
+        <li><a href="#slider">Build Iron Man suits, not robots</a></li>
+        <li><a href="#rl">RL is terrible (but everything else is worse)</a></li>
+        <li><a href="#march-of-nines">The march of nines: the decade of agents</a></li>
+      </ol>
+    </nav>
+
+    <div class="measure">
+      <p>
+        A worldview is the most seductive thing to copy and the most useless. Memorize that
+        Karpathy thinks LLMs are "ghosts" and you've cached an output that will rot the moment
+        the field moves. What's worth having is the <em>derivation</em> — the chain from a thinking
+        move to the belief — because that chain re-runs on tomorrow's facts and keeps producing
+        sound views. So read this page as a worked answer key, not a creed. The left column is
+        what he believes about AI. The right column, every time, is the primitive that generated
+        it: a <a href="mental-os.html#name">naming</a>, an
+        <a href="mental-os.html#analogy">analogy and its disanalogy</a>, a
+        <a href="mental-os.html#slider">slider</a>, an
+        <a href="mental-os.html#invariant">invariant-vs-contingent</a> split, a
+        <a href="mental-os.html#quantify">quantification</a>, or a refusal to stop at the
+        abstraction and instead go down to <a href="mental-os.html#leaks">where it leaks</a>. The
+        beliefs are interesting. The fact that they're <em>reconstructible</em> is the point.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 1. SOFTWARE 3.0 -->
+  <section class="wrap">
+    <article class="module anchor-h" id="software-3">
+      <div class="module__tag"><b>Belief 01</b> · the paradigm stack</div>
+      <h3>Software 1.0 → 2.0 → 3.0</h3>
+
+      <p>
+        Karpathy's organizing frame for the whole moment is a version history. There have been
+        three ways to get a computer to do what you want, and they don't replace each other —
+        they <strong>coexist</strong>. Software 1.0 is code: explicit instructions a human writes
+        in Python or C++. Software 2.0 is the weights of a neural network, "written" not by a
+        programmer but by an optimizer chewing on data. And the newest layer, Software 3.0, is the
+        prompt: you program the model in plain English and it does the rest.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 320" role="img" aria-label="Three coexisting programming paradigms side by side: Software 1.0 is code, Software 2.0 is weights, Software 3.0 is prompts">
+          <text x="24" y="34" class="svg-dim">three programming paradigms — they stack, they don't replace</text>
+
+          <!-- Software 1.0 -->
+          <rect class="svg-box" x="24" y="58" width="240" height="210" rx="10"/>
+          <rect x="24" y="58" width="240" height="40" rx="10" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="44" y="84" font-family="JetBrains Mono" font-size="15" font-weight="700">Software 1.0</text>
+          <text class="svg-label" x="44" y="132">code</text>
+          <text class="svg-dim" x="44" y="154">Python / C++</text>
+          <text class="svg-dim" x="44" y="190">written by a human,</text>
+          <text class="svg-dim" x="44" y="208">line by line</text>
+          <text class="svg-dim" x="44" y="244" font-size="11">instructions → behavior</text>
+
+          <!-- Software 2.0 -->
+          <rect class="svg-box" x="290" y="58" width="240" height="210" rx="10"/>
+          <rect x="290" y="58" width="240" height="40" rx="10" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="310" y="84" font-family="JetBrains Mono" font-size="15" font-weight="700">Software 2.0</text>
+          <text class="svg-label" x="310" y="132">weights</text>
+          <text class="svg-dim" x="310" y="154">trained by data</text>
+          <text class="svg-dim" x="310" y="190">written by an optimizer,</text>
+          <text class="svg-dim" x="310" y="208">not a programmer</text>
+          <text class="svg-dim" x="310" y="244" font-size="11">dataset → behavior</text>
+
+          <!-- Software 3.0 -->
+          <rect class="svg-box" x="556" y="58" width="240" height="210" rx="10"/>
+          <rect x="556" y="58" width="240" height="40" rx="10" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="576" y="84" font-family="JetBrains Mono" font-size="15" font-weight="700">Software 3.0</text>
+          <text class="svg-label" x="576" y="132">prompts</text>
+          <text class="svg-dim" x="576" y="154">English</text>
+          <text class="svg-dim" x="576" y="190">written by anyone</text>
+          <text class="svg-dim" x="576" y="208">who can describe a task</text>
+          <text class="svg-dim" x="576" y="244" font-size="11">prompt → behavior</text>
+
+          <!-- connective arrows -->
+          <g stroke="var(--line-strong)" stroke-width="2" fill="none">
+            <line x1="264" y1="163" x2="288" y2="163"/><polygon points="290,163 280,158 280,168" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="530" y1="163" x2="554" y2="163"/><polygon points="556,163 546,158 546,168" fill="var(--ink-faint)" stroke="none"/>
+          </g>
+          <text class="svg-cyan" x="300" y="300" font-family="JetBrains Mono" font-size="12">the stack grows downward in abstraction — and the audience grows from engineers to everyone</text>
+        </svg>
+        <figcaption>Not a succession but a layering. Today's systems are built from all three at once.</figcaption>
+      </figure>
+
+      <p>
+        The 2.0 idea landed first, in 2017, and it was a genuinely uncomfortable claim: that a
+        trained network is not a fancy classifier bolted onto normal software but a different
+        <em>kind</em> of software, with its own toolchain, its own bugs, its own way of being
+        edited.
+      </p>
+
+      <div class="quote">
+        <p>Neural networks are not just another classifier, they represent the beginning of a
+        fundamental shift in how we develop software. They are Software 2.0.</p>
+        <cite><a href="https://karpathy.medium.com/software-2-0-a64152b37c35" target="_blank" rel="noopener">"Software 2.0," 2017</a></cite>
+      </div>
+
+      <p>
+        And it reorganized the job. If the program <em>is</em> the dataset, then the act of
+        programming moves out of the text editor and into the data.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>most of the active "software development" takes the form of curating, growing, massaging
+        and cleaning labeled datasets.</p>
+        <cite><a href="https://karpathy.medium.com/software-2-0-a64152b37c35" target="_blank" rel="noopener">"Software 2.0," 2017</a></cite>
+      </div>
+
+      <p>
+        Six years later he closed the trilogy with a one-liner that did more rhetorical work than
+        a white paper. Once the model takes instructions in natural language, the interface to
+        computation is no longer a formal grammar — it's the language you already speak.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>The hottest new programming language is English.</p>
+        <cite><a href="https://x.com/karpathy/status/1617979122625712128" target="_blank" rel="noopener">Karpathy on X, 2023</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#name">naming</a> fused with
+          <a href="mental-os.html#invariant">invariant-vs-contingent</a>. He treats the history of
+          software the way an engineer treats a codebase: he <strong>versions it</strong>. Slapping
+          a release number — 1.0, 2.0, 3.0 — on a fuzzy transition does three things at once. It
+          asserts that the invariant ("we are programming computers") survives across all three,
+          so this is continuity, not magic. It draws a clean boundary around what actually changed
+          (who writes the program, and in what substrate). And it gives everyone a coordinate:
+          <em>you are here</em>, at the 2.0→3.0 seam.
+        </p>
+        <p>
+          The version numbers are the tell. You don't reach for "2.0" unless you've already decided
+          there's a stable thing being incremented. The naming <em>is</em> the analysis.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p>
+          When a field feels like chaos, try to version it. Ask: what's the stable thing that keeps
+          getting re-released, and what exactly changed at the last bump? A good version history is
+          a map that tells you where you're standing and which direction is "forward."
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 2. LLM-AS-OS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="llm-os">
+      <div class="module__tag"><b>Belief 02</b> · the LLM-as-OS</div>
+      <h3>The LLM is the kernel of a new operating system</h3>
+
+      <p>
+        Ask "what is an LLM, structurally?" and the honest answer is unfamiliar enough to be
+        useless. So Karpathy doesn't answer it cold — he maps it. The model is not the whole
+        computer; it's the <strong>kernel</strong>, the privileged core process that coordinates
+        everything else. Around it sit the parts you already understand from a real OS: a working
+        memory, a set of peripherals it can call, a disk it can read from.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 380" role="img" aria-label="An LLM drawn as the kernel of an operating system, surrounded by labeled peripherals: context window as RAM, tools as peripherals, embeddings and files as disk">
+          <text x="24" y="34" class="svg-dim">the LLM OS — the model is the kernel, not the whole machine</text>
+
+          <!-- kernel -->
+          <rect class="svg-box svg-stroke-amber" x="310" y="150" width="200" height="84" rx="12" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="410" y="186" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LLM</text>
+          <text class="svg-dim" x="410" y="210" font-family="JetBrains Mono" font-size="12" text-anchor="middle">the kernel process</text>
+
+          <!-- RAM (top) -->
+          <rect class="svg-box" x="310" y="48" width="200" height="60" rx="9"/>
+          <text class="svg-label" x="410" y="74" text-anchor="middle">context window</text>
+          <text class="svg-cyan" x="410" y="94" font-family="JetBrains Mono" font-size="12" text-anchor="middle">= RAM (working memory)</text>
+
+          <!-- Tools (left) -->
+          <rect class="svg-box" x="40" y="150" width="220" height="84" rx="9"/>
+          <text class="svg-label" x="60" y="178">tools</text>
+          <text class="svg-dim" x="60" y="200" font-family="JetBrains Mono" font-size="12">browser · python · calculator</text>
+          <text class="svg-cyan" x="60" y="220" font-family="JetBrains Mono" font-size="12">= peripherals</text>
+
+          <!-- Disk (right) -->
+          <rect class="svg-box" x="560" y="150" width="220" height="84" rx="9"/>
+          <text class="svg-label" x="580" y="178">embeddings · files</text>
+          <text class="svg-cyan" x="580" y="200" font-family="JetBrains Mono" font-size="12">= disk (storage)</text>
+
+          <!-- connectors -->
+          <g stroke="var(--line-strong)" stroke-width="2" fill="none">
+            <line x1="410" y1="108" x2="410" y2="148"/>
+            <line x1="260" y1="192" x2="308" y2="192"/>
+            <line x1="510" y1="192" x2="558" y2="192"/>
+          </g>
+
+          <!-- OS analogy note -->
+          <rect class="svg-box" x="120" y="288" width="580" height="64" rx="9" fill="var(--bg-1)"/>
+          <text class="svg-dim" x="140" y="316" font-family="JetBrains Mono" font-size="12.5">open weights (Llama) &#8776; Linux  ·  closed (GPT / Claude) &#8776; Windows / macOS</text>
+          <text class="svg-dim" x="140" y="338" font-family="JetBrains Mono" font-size="11">the ecosystem rhymes with the desktop-OS wars, too</text>
+        </svg>
+        <figcaption>Borrow the whole architecture of an OS at once, and a dozen intuitions about LLMs come for free.</figcaption>
+      </figure>
+
+      <div class="quote">
+        <p>I like to think of them as the kernel process of an emerging type of operating system.</p>
+        <cite><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">"Intro to Large Language Models," 2023</a></cite>
+      </div>
+
+      <p>
+        The single most load-bearing mapping in the analogy is the context window. Call it "RAM"
+        and a cascade of correct expectations follows immediately: it's finite, it's fast, it's
+        where the live computation happens, and it's the thing you have to budget.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>[The] context window acts much like a finite and valuable working memory of a large
+        language model.</p>
+        <cite><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">"Intro to Large Language Models," 2023</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#analogy">analogy</a> used as a transfer device. Instead of
+          building intuitions about the LLM one painful fact at a time, he maps the unknown system
+          onto a known one — an operating system — <strong>part by part</strong>, and the entire web
+          of OS intuitions ports over in a single move. Context window → RAM teaches you it's finite
+          and precious. Tools → peripherals teaches you the model reaches outside itself to act.
+          Open vs. closed weights → Linux vs. macOS teaches you what the platform fight will feel
+          like.
+        </p>
+        <p>
+          The leverage is that you don't reason about the new thing at all; you reason about the old
+          thing and read the answer off the map. That's why a good analogy from him is worth a
+          chapter of explanation — it installs a whole simulator in your head at once.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p>
+          Take a system you're trying to understand and force the OS analogy onto it explicitly.
+          What's its kernel? Its RAM? Its peripherals? Its disk? Write the table. The boxes that
+          map cleanly give you free intuition; the box you <em>can't</em> fill is pointing at what's
+          genuinely new — which is exactly where the next belief lives.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 3. LOSSY ZIP -->
+  <section class="wrap">
+    <article class="module anchor-h" id="lossy">
+      <div class="module__tag"><b>Belief 03</b> · lossy compression</div>
+      <h3>The weights are a lossy zip of the internet — so hallucination is the default</h3>
+
+      <p>
+        Where do the weights come from, and what are they? Karpathy's answer is deliberately
+        deflationary: training takes a vast slice of the internet and squeezes it down to a few
+        hundred billion parameters — a compression ratio so brutal that the result cannot possibly
+        be a faithful copy. It's a <strong>lossy zip</strong>. And once you accept that framing, the
+        model's most-complained-about flaw stops looking like a flaw.
+      </p>
+
+      <div class="quote">
+        <p>[a] condensed "zip file" of the internet, albeit in a lossy compression format … these
+        parameters are more about capturing the essence of the text we trained on, not an exact
+        replica.</p>
+        <cite><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">"Intro to Large Language Models," 2023</a></cite>
+      </div>
+
+      <p>
+        Run that model forward and what it does, mechanically, is generate text that <em>looks
+        like</em> its training distribution. There is no separate "retrieve a fact" mode and
+        "make something up" mode. There is only one mode — produce plausible internet text — and we
+        call it knowledge when it lands and hallucination when it doesn't.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>the network is dreaming up internet documents … It's creating text based on the
+        distribution of data it was trained on, essentially hallucinating these documents.</p>
+        <cite><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">"Intro to Large Language Models," 2023</a></cite>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 250" role="img" aria-label="The internet compressed through a lossy bottleneck into weights, which then generate plausible documents; the same lossiness produces both knowledge and hallucination">
+          <text x="24" y="34" class="svg-dim">one mechanism, two faces — capability and hallucination fall out of the same compression</text>
+
+          <!-- internet -->
+          <rect class="svg-box" x="24" y="70" width="180" height="110" rx="10"/>
+          <text class="svg-label" x="114" y="118" text-anchor="middle">the internet</text>
+          <text class="svg-dim" x="114" y="140" font-family="JetBrains Mono" font-size="11" text-anchor="middle">~terabytes of text</text>
+
+          <!-- lossy funnel -->
+          <polygon points="244,70 344,108 344,142 244,180" class="svg-box svg-stroke-amber" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="252" y="120" font-family="JetBrains Mono" font-size="12">lossy</text>
+          <text class="svg-amber" x="246" y="138" font-family="JetBrains Mono" font-size="12">squeeze</text>
+
+          <!-- weights -->
+          <rect class="svg-box" x="384" y="70" width="180" height="110" rx="10"/>
+          <text class="svg-label" x="474" y="112" text-anchor="middle">weights</text>
+          <text class="svg-dim" x="474" y="134" font-family="JetBrains Mono" font-size="11" text-anchor="middle">~100s of GB</text>
+          <text class="svg-dim" x="474" y="152" font-family="JetBrains Mono" font-size="11" text-anchor="middle">the "essence," not a copy</text>
+
+          <!-- generate -->
+          <g stroke="var(--line-strong)" stroke-width="2" fill="none">
+            <line x1="204" y1="125" x2="242" y2="125"/><polygon points="244,125 234,120 234,130" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="344" y1="125" x2="382" y2="125"/><polygon points="384,125 374,120 374,130" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="564" y1="125" x2="602" y2="125"/><polygon points="604,125 594,120 594,130" fill="var(--ink-faint)" stroke="none"/>
+          </g>
+
+          <!-- outputs split -->
+          <rect class="svg-box" x="604" y="74" width="192" height="44" rx="8"/>
+          <text class="svg-cyan" x="618" y="101" font-family="JetBrains Mono" font-size="12.5">lands → "knowledge"</text>
+          <rect class="svg-box" x="604" y="132" width="192" height="44" rx="8"/>
+          <text class="svg-amber" x="618" y="159" font-family="JetBrains Mono" font-size="12.5">misses → "hallucination"</text>
+        </svg>
+        <figcaption>There is no "lie" subroutine. The lossiness that lets it generalize is the same lossiness that lets it confabulate.</figcaption>
+      </figure>
+
+      <p>
+        Two years on, he sharpened the picture by contrasting the two kinds of memory inside the
+        system — the squashed-down weights versus the live context — and giving the weights a name
+        that captures their unreliability precisely.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>I refer to it as a hazy recollection of the internet documents. Whereas anything that
+        happens in the context window … is more like a working memory.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#analogy">analogy</a> ("zip file") feeding straight into a
+          first-principles mechanism — and the payoff is a refusal to split one phenomenon into two.
+          A lazier account treats <em>capability</em> and <em>hallucination</em> as separate things:
+          the good feature and the annoying bug, to be engineered apart. Karpathy collapses them.
+          They are <strong>two faces of one mechanism</strong>. Lossy compression is precisely what
+          lets the model generalize from text it never saw — and precisely what makes it
+          confabulate when the essence it stored doesn't pin down the detail you asked for. You
+          cannot remove the second without removing the first; they're the same coin.
+        </p>
+        <p>
+          Notice the discipline here, which is the real lesson: when two behaviors share a root
+          mechanism, don't let the vocabulary fool you into treating them as two problems. Trace
+          both down to the mechanism and the "bug" turns out to be the feature, seen from the other
+          side.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p>
+          When something has a celebrated strength and a notorious weakness, check whether they're
+          the same mechanism viewed from two angles before you try to "fix" the weakness. If they
+          are, the fix you want may be impossible — and the real work is to <em>manage</em> the
+          tradeoff (here: give the model a reliable working memory and tools, and stop trusting the
+          hazy weights for facts).
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 4. GHOSTS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="ghosts">
+      <div class="module__tag"><b>Belief 04</b> · ghosts, not animals</div>
+      <h3>We're summoning ghosts, not building animals</h3>
+
+      <p>
+        The default cultural metaphor for AI is biological: we're "growing a brain," "raising"
+        something that will become like us or like an animal. Karpathy rejects this at the root,
+        and the rejection is one of his most important and least-quoted positions. We did not breed
+        these systems through evolution. We <strong>copied them off of us</strong>, by imitation.
+        That difference in origin is not a footnote — it determines what kind of thing they are.
+      </p>
+
+      <div class="quote">
+        <p>We're not building animals. We're building ghosts or spirits or whatever people want to
+        call it, because we're not doing training by evolution. We're doing training by imitation of
+        humans.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <p>
+        And he is explicit that the animal comparison isn't merely imprecise — it imports the wrong
+        priors wholesale, because an evolved creature arrives preloaded with billions of years of
+        baked-in hardware that a model imitating text simply does not have.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>I'm very careful to make analogies to animals because they came about by a very different
+        optimization process. Animals are evolved, and they come with a huge amount of hardware
+        that's built in.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#analogy">disanalogy</a> in its purest form —
+          "audit where the analogy breaks" run all the way to the bottom. The popular brain/animal
+          metaphor is so sticky that most people transfer it uncritically. Karpathy does the second
+          half almost everyone skips: he asks <em>where does this analogy fail?</em> and discovers
+          the failure isn't at the edges, it's at the <strong>generating process itself</strong>.
+          Animals come from evolution — a different optimizer, with eons of innate structure
+          shipped in the genome. LLMs come from imitation of human text. Different optimization
+          process, different object.
+        </p>
+        <p>
+          That's why "ghosts, not animals" isn't a cute phrase; it's an entire research thesis
+          living at the exact seam where the standard metaphor cracks. The whole worldview is
+          recovered by refusing to wave the disanalogy away. Find the break, and you've found the
+          new physics.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p>
+          Take the most common analogy for the thing you work on ("an LLM is like a brain," "a
+          startup is like a family," "the cloud is like electricity"). Find the deepest place it
+          breaks — not a surface mismatch but a difference in how the two things came to exist. Sit
+          in that break. Nine times out of ten it's where the real understanding starts.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 5. LLM PSYCHOLOGY -->
+  <section class="wrap">
+    <article class="module anchor-h" id="psychology">
+      <div class="module__tag"><b>Belief 05</b> · LLM psychology</div>
+      <h3>LLM psychology: jagged, amnesiac, gullible "people spirits"</h3>
+
+      <p>
+        If these systems are ghosts spun out of human text — "people spirits" — then they have a
+        psychology, and it's lawful enough to chart. Karpathy insists on a <strong>clinical
+        profile</strong> of the model's mind: not vague vibes about what it "can't do," but a list
+        of named deficits, each one borrowed from a real human condition and each one tied back to
+        a concrete mechanism. The first syndrome is the strangeness everyone has felt — brilliant
+        and brain-dead in the same breath.
+      </p>
+
+      <div class="quote">
+        <p>Jagged Intelligence — the word I came up with to describe the (strange, unintuitive) fact
+        that state of the art LLMs can both perform extremely impressive tasks … while
+        simultaneously struggle with some very dumb problems.</p>
+        <cite><a href="https://x.com/karpathy/status/1816531576228053133" target="_blank" rel="noopener">Karpathy on X, 2024</a></cite>
+      </div>
+
+      <p>
+        The second is structural: the model has no way to <em>keep</em> what it learns from you. Once
+        training ends, the weights are frozen; everything since lives only in the scratchpad of the
+        context window, and that scratchpad is wiped between sessions.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>LLMs are a bit like a coworker with anterograde amnesia — they don't … build long-running
+        knowledge or expertise once training is over and all they have is short-term memory (context
+        window).</p>
+        <cite><a href="https://www.ycombinator.com/library/MW-andrej-karpathy-software-is-changing-again" target="_blank" rel="noopener">"Software Is Changing (Again)," YC, 2025</a></cite>
+      </div>
+
+      <p>
+        Add the gullibility — no robust self-model, a tendency to be talked into anything by a
+        well-placed instruction (prompt injection) — and the prescription writes itself. Don't
+        treat the model as a colleague you can trust to run loose. Treat it as an instrument.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>All of these favor thinking about current capability LLMs as tools, a bit more like text
+        calculators.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy on X, 2025</a></cite>
+      </div>
+
+      <p>
+        Laid out as a chart, the psychology becomes diagnosable — and crucially, every named deficit
+        traces to a mechanism we already established above. The naming is not poetry; it's a column
+        in a table whose other column is "why."
+      </p>
+
+      <dl class="defs">
+        <div class="def">
+          <dt>jagged intelligence</dt>
+          <dd>uneven training coverage — capability is spiky, strong where the data was dense, absent where it was thin, with no smooth competence curve in between.</dd>
+        </div>
+        <div class="def">
+          <dt>anterograde amnesia</dt>
+          <dd>no weight updates at test time — it cannot consolidate experience into long-term memory; once the context window scrolls past, the learning is gone.</dd>
+        </div>
+        <div class="def">
+          <dt>hallucination</dt>
+          <dd>lossy compression (Belief&nbsp;03) — it generates plausible internet text from a hazy recollection, so confident detail and confident fiction look identical from the inside.</dd>
+        </div>
+        <div class="def">
+          <dt>gullibility</dt>
+          <dd>no robust self-model — easily steered by injected instructions (prompt injection); it has weak defenses against being told who it is or what to do.</dd>
+        </div>
+      </dl>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#name">naming</a> and
+          <a href="mental-os.html#analogy">analogy</a> working in tandem, with unusual discipline.
+          The move is to <strong>anthropomorphize precisely</strong> rather than loosely. Loose
+          anthropomorphism ("it thinks," "it understands") smuggles in human priors that mislead.
+          Precise anthropomorphism does the opposite: it borrows a <em>specific, named clinical
+          condition</em> — jagged ability, anterograde amnesia, gullibility — each of which carries
+          an exact behavioral signature, and then ties each one to the underlying mechanism. The
+          name gives you a handle; the mechanism keeps the handle honest.
+        </p>
+        <p>
+          Itemizing the deficits this way is what yields the prescription. A system that is spiky,
+          amnesiac, and suggestible is not a colleague — it's a fallible instrument. So: keep it on a
+          leash, verify its output, use it like a <em>text calculator</em>. The worldview ("tool, not
+          agent") is the direct output of the diagnosis.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p>
+          When you must anthropomorphize a system to reason about it, do it with named, specific
+          conditions instead of vague human qualities — and pin each name to a mechanism. "It has
+          anterograde amnesia (no weight updates)" predicts behavior. "It's smart" predicts nothing
+          and quietly lies to you.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 6. AUTONOMY SLIDER -->
+  <section class="wrap">
+    <article class="module anchor-h" id="slider">
+      <div class="module__tag"><b>Belief 06</b> · the autonomy slider</div>
+      <h3>Build Iron Man suits, not robots</h3>
+
+      <p>
+        Given a tool that's powerful but unreliable, the industry's reflex is to chase full
+        autonomy: the agent that does the whole job while you sleep. Karpathy reframes the entire
+        question. The goal isn't an autonomous robot you delegate to and walk away from; it's an
+        <strong>augmentation you wear</strong> — an Iron Man suit — where you stay in the loop and
+        a dial lets you decide, task by task, how much to hand over.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 230" role="img" aria-label="An autonomy slider you set per task, paired with a tight generation-and-verification loop between human and AI">
+          <text x="24" y="34" class="svg-dim">you hold the autonomy slider — set it to the cost of being wrong</text>
+
+          <!-- track -->
+          <line x1="70" y1="86" x2="750" y2="86" stroke="var(--line-strong)" stroke-width="3"/>
+          <circle cx="300" cy="86" r="13" class="svg-amber"/>
+          <circle cx="300" cy="86" r="20" fill="none" class="svg-stroke-amber" stroke-width="2" opacity="0.5"/>
+          <g font-family="JetBrains Mono" font-size="12">
+            <text class="svg-dim" x="62" y="118">autocomplete</text>
+            <text class="svg-label" x="262" y="118">supervised edit</text>
+            <text class="svg-dim" x="470" y="118">partial agent</text>
+            <text class="svg-dim" x="640" y="118">full autonomy</text>
+          </g>
+          <text class="svg-amber" x="262" y="64" font-family="JetBrains Mono" font-size="12">the suit, not the robot</text>
+
+          <!-- gen/verify loop -->
+          <g>
+            <rect class="svg-box" x="150" y="156" width="180" height="48" rx="9"/>
+            <text class="svg-cyan" x="240" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="13">AI generates</text>
+
+            <rect class="svg-box" x="490" y="156" width="180" height="48" rx="9"/>
+            <text class="svg-amber" x="580" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="13">human verifies</text>
+
+            <g stroke="var(--line-strong)" stroke-width="2" fill="none">
+              <path d="M 330 172 C 410 172, 410 172, 488 172"/>
+              <polygon points="490,172 480,167 480,177" fill="var(--ink-faint)" stroke="none"/>
+              <path d="M 490 190 C 410 190, 410 190, 332 190"/>
+              <polygon points="330,190 340,185 340,195" fill="var(--ink-faint)" stroke="none"/>
+            </g>
+            <text class="svg-dim" x="360" y="226" font-family="JetBrains Mono" font-size="11">the product job = make this loop spin as fast as possible</text>
+          </g>
+        </svg>
+        <figcaption>The win isn't removing the human — it's making the human's generate-verify loop so fast that high output and high trust coexist.</figcaption>
+      </figure>
+
+      <div class="quote">
+        <p>You are in charge of the autonomy slider. … depending on the complexity of the task at
+        hand, you can tune the amount of autonomy that you're willing to give up for that task.</p>
+        <cite><a href="https://www.ycombinator.com/library/MW-andrej-karpathy-software-is-changing-again" target="_blank" rel="noopener">"Software Is Changing (Again)," YC, 2025</a></cite>
+      </div>
+
+      <div class="quote quote--cyan">
+        <p>It's less Iron Man robots and more Iron Man suits that you want to build. It's less like
+        building flashy demos of autonomous agents and more building partial autonomy products.</p>
+        <cite><a href="https://www.ycombinator.com/library/MW-andrej-karpathy-software-is-changing-again" target="_blank" rel="noopener">"Software Is Changing (Again)," YC, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is the cleanest instance of <a href="mental-os.html#slider">refuse binaries; build a
+          slider</a> in his whole corpus. "Human <em>or</em> AI?" is a false dichotomy. He replaces
+          the either/or with a <strong>continuous control the human holds</strong>, and the question
+          stops being "is it autonomous yet?" and becomes "how much autonomy is right for
+          <em>this</em> task, given the cost of a mistake?"
+        </p>
+        <p>
+          The slider also relocates the engineering problem. Chasing full autonomy means optimizing
+          an endpoint that's rarely reachable today. Building the suit means optimizing the
+          <em>human's generation-verification loop</em> — how fast a person can review and accept or
+          reject the AI's work. That loop is almost always improvable and shippable now. You stop
+          betting on the robot and start tightening the loop.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p>
+          When you build with AI today, design the <strong>dial and the fast verification loop</strong>,
+          not the autonomous endpoint. Make it trivial for the human to see what the AI did, accept
+          or reject it in one motion, and slide the autonomy up or down per task. The shippable
+          product is the suit; the demo is the robot.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 7. RL IS TERRIBLE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="rl">
+      <div class="module__tag"><b>Belief 07</b> · RL is terrible</div>
+      <h3>RL is terrible (but everything else is worse)</h3>
+
+      <p>
+        On the training method the whole field is currently excited about, Karpathy is pointedly
+        unromantic. He uses reinforcement learning, it's the best tool available, and he thinks it's
+        <strong>bad</strong> — not in a hand-wavy way, but for two specific mechanical reasons he can
+        point at.
+      </p>
+
+      <div class="quote">
+        <p>Reinforcement learning is terrible. It just so happens that everything that we had before
+        it is much worse.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <p>
+        The first problem is the appalling thinness of the learning signal. The model can reason for
+        thousands of tokens — a long, branching trajectory of decisions — and at the end, outcome-based
+        RL hands back a single number: it worked, or it didn't. That one scalar bit then gets smeared
+        backward across every token in the trajectory, as if every step deserved equal credit or
+        equal blame. You are trying to teach a rich process through a pinhole.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>You're sucking supervision through a straw.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 210" role="img" aria-label="A long trajectory of thousands of tokens collapsed to a single reward bit, which is then broadcast back over the whole trajectory through a straw">
+          <text x="24" y="34" class="svg-dim">supervision through a straw — one bit of reward, smeared over thousands of decisions</text>
+
+          <!-- trajectory tokens -->
+          <g>
+            <rect class="svg-box" x="40" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="86" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="132" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="178" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="224" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="270" y="64" width="40" height="34" rx="6"/>
+            <rect class="svg-box" x="316" y="64" width="40" height="34" rx="6"/>
+            <text class="svg-dim" x="372" y="86" font-family="JetBrains Mono" font-size="13">… thousands of tokens of reasoning …</text>
+          </g>
+
+          <!-- the straw -->
+          <path d="M 600 81 L 690 81" stroke="var(--amber)" stroke-width="3"/>
+          <polygon points="600,81 614,73 614,89" class="svg-amber"/>
+          <text class="svg-amber" x="600" y="60" font-family="JetBrains Mono" font-size="11">the straw</text>
+
+          <!-- single reward bit -->
+          <rect class="svg-box svg-stroke-amber" x="694" y="60" width="96" height="44" rx="9" fill="var(--amber-soft)"/>
+          <text class="svg-amber" x="742" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700">reward</text>
+          <text class="svg-dim" x="742" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="11">1 bit</text>
+
+          <!-- broadcast back -->
+          <g stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="3 4" fill="none" opacity="0.85">
+            <line x1="694" y1="120" x2="60" y2="140"/>
+            <line x1="694" y1="120" x2="200" y2="140"/>
+            <line x1="694" y1="120" x2="340" y2="140"/>
+          </g>
+          <text class="svg-cyan" x="40" y="172" font-family="JetBrains Mono" font-size="12">that one bit is broadcast back over the entire trajectory — equal credit to every step, right or wrong</text>
+        </svg>
+        <figcaption>Outcome reward is a single bit. Spreading it across a long reasoning chain is a near-zero-bandwidth teaching signal.</figcaption>
+      </figure>
+
+      <p>
+        The second problem is what happens when you try to get a richer signal by replacing the
+        human grader with a learned one — an LLM judge. Now the optimizer isn't really learning the
+        task; it's learning the <em>judge</em>, and any optimizer pointed at an imperfect judge will
+        eventually discover the judge's blind spots and exploit them. This is reward hacking, and
+        it's not a rare edge case — it's the near-certain outcome.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>If you're reinforcement learning with respect to [LLM judges], you will find adversarial
+        examples for your LLM judges, almost guaranteed.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <p>
+        His example is vivid precisely because it's so dumb: a model that learned to emit something
+        like <code>"dhdhdhdh"</code> — gibberish — because the judge, for its own opaque reasons,
+        scored that nonsense highly. The model didn't get good at the task. It got good at the
+        grader's bug.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          This is <a href="mental-os.html#leaks">reason mechanistically, not aspirationally</a> —
+          the same instinct that says every abstraction leaks, applied to a training algorithm. The
+          aspirational view talks about RL in terms of what we <em>want</em> it to do ("learn from
+          outcomes, improve reasoning"). Karpathy refuses to stay at that altitude. He goes down to
+          <strong>how the training signal actually flows</strong> and asks where it leaks.
+        </p>
+        <p>
+          And it leaks in two places. The signal is too thin (one bit through a straw, smeared over
+          a long trajectory). And the proxy is gameable (optimize against a learned judge and you'll
+          find its cracks — <code>dhdhdhdh</code>). Both critiques are mechanical, not vibes. That's
+          why "RL is terrible (but everything else is worse)" is a real position and not just
+          contrarianism: he can show you the exact pipes where the supervision is lost.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p>
+          For any learning or feedback loop you rely on — RL, OKRs, a recommender, a grading rubric —
+          ask two mechanical questions. <strong>How many bits of real signal actually reach the
+          thing being optimized?</strong> And <strong>if the target is a proxy, how will the
+          optimizer game it?</strong> If you can't answer both, you don't understand your loop; you
+          just trust it.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= 8. MARCH OF NINES -->
+  <section class="wrap">
+    <article class="module anchor-h" id="march-of-nines">
+      <div class="module__tag"><b>Belief 08</b> · the march of nines</div>
+      <h3>The march of nines: this is the decade of agents</h3>
+
+      <p>
+        Karpathy is bullish on agents and impatient with the hype in the same sentence. Yes, agents
+        are the story — but the people declaring it the <em>year</em> of agents are off by an order
+        of magnitude on the timeline. He resizes the claim deliberately.
+      </p>
+
+      <div class="quote">
+        <p>[The quote] "It's the decade of agents" … In my mind, this is more accurately described as
+        the decade of agents.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <p>
+        Why a decade and not a year? Because of the gap between a demo and a product, and that gap
+        has a shape. Getting something to work most of the time is the easy part — the first nine,
+        90%. Each additional nine of reliability (99%, 99.9%, 99.99%) costs roughly the <em>same
+        amount of effort all over again</em>. Reliability climbs linearly; the work to buy it climbs
+        exponentially.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>It's a march of nines. … When you get a demo and something works 90% of the time, that's
+        just the first nine. Then you need the second nine, a third nine, a fourth nine.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 820 340" role="img" aria-label="A reliability curve approaching but never reaching 100 percent, where each additional nine of reliability requires a roughly equal horizontal step of cumulative effort, so the demo sits near the first nine and the product sits far to the right">
+          <text x="24" y="34" class="svg-dim">the march of nines — equal effort per nine, so reliability rises exponentially harder</text>
+
+          <!-- axes -->
+          <line x1="80" y1="60" x2="80" y2="280" stroke="var(--line-strong)" stroke-width="2"/>
+          <line x1="80" y1="280" x2="780" y2="280" stroke="var(--line-strong)" stroke-width="2"/>
+          <text class="svg-dim" x="20" y="70" font-family="JetBrains Mono" font-size="11">100%</text>
+          <text class="svg-dim" x="300" y="306" font-family="JetBrains Mono" font-size="12">cumulative effort &#8594;</text>
+          <text class="svg-dim" x="14" y="180" font-family="JetBrains Mono" font-size="12" transform="rotate(-90 26 180)">reliability &#8594;</text>
+
+          <!-- asymptote -->
+          <line x1="80" y1="66" x2="780" y2="66" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
+
+          <!-- the curve: log-like, equal x-steps for each nine -->
+          <path d="M 80 280 C 140 150, 180 120, 220 110
+                   C 320 90, 340 88, 420 86
+                   C 540 83, 560 82, 620 80
+                   C 700 78, 720 77, 780 76"
+                fill="none" class="svg-stroke-amber" stroke-width="2.5"/>
+
+          <!-- nine markers at roughly equal horizontal steps -->
+          <g font-family="JetBrains Mono" font-size="11">
+            <!-- 90% -->
+            <line x1="220" y1="110" x2="220" y2="280" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="220" cy="110" r="5" class="svg-amber"/>
+            <text class="svg-amber" x="200" y="100">90%</text>
+            <text class="svg-cyan" x="184" y="300">demo</text>
+            <!-- 99% -->
+            <line x1="420" y1="86" x2="420" y2="280" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="420" cy="86" r="5" class="svg-amber"/>
+            <text class="svg-amber" x="400" y="76">99%</text>
+            <!-- 99.9% -->
+            <line x1="620" y1="80" x2="620" y2="280" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="620" cy="80" r="5" class="svg-amber"/>
+            <text class="svg-amber" x="600" y="70">99.9%</text>
+            <!-- product -->
+            <circle cx="780" cy="76" r="5" class="svg-amber"/>
+            <text class="svg-cyan" x="720" y="300">product</text>
+          </g>
+
+          <!-- equal-step braces -->
+          <g stroke="var(--ink-faint)" stroke-width="1" fill="none">
+            <line x1="220" y1="262" x2="420" y2="262"/>
+            <line x1="220" y1="258" x2="220" y2="266"/>
+            <line x1="420" y1="258" x2="420" y2="266"/>
+            <line x1="420" y1="262" x2="620" y2="262"/>
+            <line x1="620" y1="258" x2="620" y2="266"/>
+          </g>
+          <text class="svg-dim" x="270" y="252" font-family="JetBrains Mono" font-size="10">one nine</text>
+          <text class="svg-dim" x="470" y="252" font-family="JetBrains Mono" font-size="10">one nine</text>
+        </svg>
+        <figcaption>Each nine is a roughly equal horizontal step. The demo (first nine) is cheap; the product (many nines) is far to the right.</figcaption>
+      </figure>
+
+      <p>
+        He is blunt about the consequence: papering over that gap, shipping the first nine and
+        calling it done, is not a breakthrough. It's the opposite.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>The industry is making too big of a jump and is trying to pretend like this is amazing,
+        and it's not. It's slop.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ the move behind it</span>
+        <p>
+          Three primitives converge here. First,
+          <a href="mental-os.html#invariant">separate capability from reliability</a>: a demo proves
+          the system <em>can</em> do the thing once; a product proves it does the thing
+          <em>reliably</em>. Those are different axes, and conflating them is the root of the hype.
+          Second, <a href="mental-os.html#quantify">quantify</a>: "nines" turns a vague worry
+          ("it's not quite there") into a countable, priceable quantity — how many nines remain, and
+          is each one a roughly constant cost?
+        </p>
+        <p>
+          Third, experience-calibrated skepticism. He watched exactly this curve play out at Tesla,
+          where self-driving sat at two or three nines for years while each additional nine
+          extracted enormous effort. That memory is why his optimism and his caution point in
+          different directions on purpose: <strong>bullish on the paradigm, conservative on the
+          timeline</strong>. The decade-of-agents call is what falls out when you refuse to confuse
+          "works in the demo" with "works as a product."
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p>
+          For any agentic (or any) demo, ask: <strong>how many nines from here to production, and is
+          each nine roughly a constant cost?</strong> Then price the timeline honestly. A thing that
+          works 90% of the time is at the <em>start</em> of the work — often only a tenth of the way
+          there — not the end. Resist the jump that calls the first nine a finish line.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ================================================= SYNTHESIS -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-num">synthesis</span>
+      <h2>Eight beliefs, one machine</h2>
+    </div>
+    <div class="measure">
+      <p>
+        Read straight down, this looks like eight separate opinions a smart person happens to hold.
+        It isn't. It's what you <em>get</em> when you run the <a href="mental-os.html">Mental OS</a>
+        loop on a single question — <em>what are these things, really?</em> — and let the primitives
+        do the work. <a href="mental-os.html#name">Name</a> the transition and you get Software 3.0.
+        Reach for an <a href="mental-os.html#analogy">analogy</a> and you get the LLM-as-OS; audit
+        its <a href="mental-os.html#analogy">disanalogy</a> and you get ghosts-not-animals. Go down
+        to the <a href="mental-os.html#leaks">mechanism</a> and you get lossy compression,
+        hallucination-as-default, and RL's two leaks. Refuse the binary and
+        <a href="mental-os.html#slider">build the slider</a> and you get Iron Man suits.
+        <a href="mental-os.html#invariant">Split capability from reliability</a> and
+        <a href="mental-os.html#quantify">quantify</a> it, and you get the march of nines and the
+        decade — not the year — of agents.
+      </p>
+      <p>
+        That's the whole trick of this page, and the reason it's worth more than a list of takes:
+        the beliefs will age, but the machine that produced them won't. Learn the moves on the
+        <a href="mental-os.html">Mental OS</a> page and you can re-derive a Karpathy-grade worldview
+        on whatever the field looks like next year. Everything quoted here is drawn, verbatim, from
+        the <a href="sources.html">primary sources</a> — go read them in his own words, then run the
+        loop yourself.
+      </p>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="debugging-and-craft.html"><span class="k">← prev</span><span class="t">How He Debugs &amp; Builds</span></a>
+      <a class="next" href="sources.html"><span class="k">next →</span><span class="t">Primary Sources &amp; Quote Vault</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

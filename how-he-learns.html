@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How He Learns — Becoming Karpathy</title>
+<meta name="description" content="Karpathy's learning method, made copyable: build to understand, reading is entertainment, depth-first on demand, predict before you absorb, teach to finish. A protocol you can run this week." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html" aria-current="page">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">Install his learning · the copyable part</p>
+    <h1>How He <em>Learns</em></h1>
+    <p class="lede">
+      Of everything in this guide, this is the part you can copy most directly. Karpathy's
+      learning method is explicit, mechanical, and stated in his own words — a
+      <strong>protocol you can start running this week</strong>. The rest of him is downstream
+      of it.
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>The method, in eight moves</h4>
+      <ol>
+        <li><a href="#build">Build to understand</a></li>
+        <li><a href="#replicate">Reading is entertainment; replication is learning</a></li>
+        <li><a href="#depth-first">Learn depth-first, on demand</a></li>
+        <li><a href="#predict">Predict before you absorb</a></li>
+        <li><a href="#teach">Teach it back to finish learning</a></li>
+        <li><a href="#volume">Volume of deliberate effort beats cleverness</a></li>
+        <li><a href="#conditions">Protect the conditions for deep work</a></li>
+        <li><a href="#past-you">Compare only to past-you</a></li>
+      </ol>
+    </nav>
+
+    <div class="measure">
+      <p>
+        He once compressed his entire approach into a single tweet. It's worth pinning to the
+        wall, because the rest of this page is just the mechanism and the practice underneath it:
+      </p>
+    </div>
+
+    <div class="quote">
+      <p>How to become expert at thing: 1 iteratively take on concrete projects and accomplish
+      them depth wise, learning "on demand" (ie don't learn bottom up breadth wise) 2
+      teach/summarize everything you learn in your own words 3 only compare yourself to younger
+      you, never to others.</p>
+      <cite><a href="https://x.com/karpathy/status/1325154823856033793" target="_blank" rel="noopener">Karpathy on X, 2020</a></cite>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 1. BUILD -->
+  <section class="wrap">
+    <article class="module anchor-h" id="build">
+      <div class="module__tag"><b>Move 01</b> · build to understand</div>
+      <h3>Build to understand</h3>
+
+      <p>
+        The governing rule he returns to again and again is Feynman's, which he put as the very
+        epigraph of his <code>LLM101n</code> course. He restates it for himself as bluntly as
+        possible: if he can't build it, he doesn't understand it. This is why his learning and his
+        teaching are the same act — both are <strong>reconstruction from scratch</strong>.
+      </p>
+
+      <div class="quote">
+        <p>What I cannot create, I do not understand.</p>
+        <cite>Richard Feynman — adopted by Karpathy as the epigraph of <a href="https://github.com/karpathy/LLM101n" target="_blank" rel="noopener">LLM101n</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Reading lets you skip the hard parts without noticing. Building won't. When you
+          reimplement a thing, every detail the explanation glossed over becomes a blocking error
+          you're forced to resolve — the silent gaps in your understanding get converted into loud,
+          unmissable bugs. Construction is a <em>total</em> test of understanding; recognition
+          ("yeah, that makes sense") is only a partial one, and it's the partial one that fools you.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Redefine "I understand X" to mean "I can rebuild a working toy of X from an empty file."
+          Anything short of that is provisional. The toy doesn't need to be production-grade — it
+          needs to force you to supply every part yourself. (This is the
+          <a href="mental-os.html#compression">compression primitive</a> aimed inward.)
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 2. REPLICATE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="replicate">
+      <div class="module__tag"><b>Move 02</b> · replication &gt; reading</div>
+      <h3>Reading is entertainment; replication is learning</h3>
+
+      <p>
+        This is the uncomfortable one, and he says he had to <em>admit it to himself</em> — which
+        tells you how seductive the alternative is. Consuming a good explanation produces the warm
+        feeling of understanding without the substance of it. The feeling is real; the learning is
+        not.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>It took me a while to really admit to myself that just reading a book is not learning
+        but entertainment.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="quote">
+        <p>Reading and understanding IS NOT the same as replicating the content. … For things
+        like math: Exercise &gt; Reading.</p>
+        <cite><a href="https://cs.stanford.edu/people/karpathy/advice.html" target="_blank" rel="noopener">Karpathy, "Advice for success"</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          It's the fluency illusion. Passive input builds <em>recognition</em> ("I've seen this,
+          it's familiar") which your brain mistakes for <em>recall</em> ("I can produce this"). But
+          the test you actually face — writing the code, solving the problem, making the decision —
+          demands production. The rule of skill acquisition is that practice must match the target:
+          if the goal is to produce, you have to practice producing, not practice recognizing.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Put a tax on passive consumption. Every "I read X / watched X" must convert into "I
+          re-derived X / built X / solved a problem with X" before you're allowed to call it
+          learned. If it never converts, it was entertainment — which is fine, as long as you don't
+          file it as progress.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 3. DEPTH-FIRST -->
+  <section class="wrap">
+    <article class="module anchor-h" id="depth-first">
+      <div class="module__tag"><b>Move 03</b> · depth-first, on demand</div>
+      <h3>Learn depth-first, on demand</h3>
+
+      <p>
+        Most people learn breadth-first and bottom-up: master the prerequisites, then the next
+        layer, then maybe — someday — do something real. He inverts it. Start the concrete,
+        slightly-too-hard project <em>first</em>, and pull in knowledge exactly when the project
+        demands it. The project generates the questions; you answer them just in time.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 800 230" role="img" aria-label="Breadth-first bottom-up learning versus depth-first on-demand learning">
+          <g font-family="JetBrains Mono" font-size="12">
+            <text class="svg-dim" x="24" y="30">breadth-first (most people)</text>
+            <!-- pyramid layers, learner stuck at bottom -->
+            <rect class="svg-box" x="24" y="44" width="330" height="26" rx="5"/>
+            <text class="svg-dim" x="34" y="62">foundations…</text>
+            <rect class="svg-box" x="24" y="74" width="330" height="26" rx="5"/>
+            <text class="svg-dim" x="34" y="92">more foundations…</text>
+            <rect class="svg-box" x="24" y="104" width="330" height="26" rx="5"/>
+            <text class="svg-dim" x="34" y="122">…still prerequisites</text>
+            <rect x="24" y="134" width="330" height="26" rx="5" fill="none" stroke="var(--rose)" stroke-dasharray="4 4"/>
+            <text class="svg-dim" x="34" y="152" style="fill:var(--rose)">the actual goal (never reached)</text>
+
+            <text class="svg-amber" x="430" y="30">depth-first, on demand (him)</text>
+            <!-- vertical slice straight to the goal -->
+            <rect x="430" y="44" width="330" height="116" rx="7" fill="none" class="svg-stroke-amber" stroke-width="2"/>
+            <text class="svg-amber" x="442" y="66">▸ start the real project NOW</text>
+            <text class="svg-dim"   x="442" y="92">  ↳ hit a wall → learn just that</text>
+            <text class="svg-dim"   x="442" y="116">  ↳ hit a wall → learn just that</text>
+            <text class="svg-amber" x="442" y="146">▸ ship a thin vertical slice</text>
+          </g>
+          <text class="svg-dim" x="24" y="196" font-size="11">Breadth-first front-loads cost with no anchor and decays before use. Depth-first attaches every fact to a problem — which is how it sticks.</text>
+        </svg>
+      </figure>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Knowledge sticks when it's attached to a use. A concrete project supplies three things
+          breadth-first study can't: the <em>questions</em> (so you know what's worth learning),
+          the <em>retrieval cues</em> (you'll later recall it in the context you'll need it), and
+          the <em>motivation</em> (the wall in front of you is real). Learning bottom-up front-loads
+          enormous cost against a payoff so distant the knowledge decays before you ever use it.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Don't "study the field." Pick a project just past the edge of your ability and start it
+          today. When you hit a wall, learn precisely enough to clear that wall, then keep going.
+          You'll end up with depth where it matters and a real artifact to show for it.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 4. PREDICT -->
+  <section class="wrap">
+    <article class="module anchor-h" id="predict">
+      <div class="module__tag"><b>Move 04</b> · predict before you absorb</div>
+      <h3>Predict before you absorb</h3>
+
+      <p>
+        This is the highest-leverage habit on the page and the one almost nobody does. Before you
+        read the next line of the proof, the next token the model emits, the result of the
+        experiment — <strong>guess it</strong>. Then look. The gap between your guess and reality
+        is the entire lesson, delivered exactly where you needed it.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>Ideally never absorb information without predicting it first. Then you can update both
+        1) your knowledge but also 2) your generative model.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Two mechanisms stack. First, the <em>testing effect</em>: the effort of retrieving or
+          generating a guess encodes far more strongly than passively receiving the answer — and
+          being wrong, then corrected, encodes strongest of all. Second, and this is the part he
+          singles out: you're not just storing a fact, you're <em>updating the model that produced
+          the wrong prediction</em>. You debug your intuition itself. Over thousands of reps, that's
+          the difference between knowing facts and having a calibrated feel for a field.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          Reading a paper: cover the results section and predict the numbers and the ablations
+          before you reveal them. Debugging: write down what you expect the log to say before you
+          run it. Watching one of his own lectures: pause before he writes each line of code and
+          write yours first. Score yourself on surprise, not correctness.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 5. TEACH -->
+  <section class="wrap">
+    <article class="module anchor-h" id="teach">
+      <div class="module__tag"><b>Move 05</b> · teach to finish</div>
+      <h3>Teach it back to finish learning</h3>
+
+      <p>
+        Step 2 of his expertise recipe is to <em>"teach/summarize everything you learn in your own
+        words."</em> This isn't altruism or self-promotion — it's the final, non-optional step of
+        learning. The entire <code>Neural Networks: Zero to Hero</code> course is him doing his own
+        homework in public: he understands it by explaining it, spelled out, from scratch.
+      </p>
+
+      <div class="quote">
+        <p>This is the most step-by-step spelled-out explanation of backpropagation and training of
+        neural networks.</p>
+        <cite><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Explaining forces two things reading never does: <em>compression</em> (you must decide
+          what's essential — the same sort that <a href="mental-os.html#compression">defines
+          understanding</a>) and <em>gap-exposure</em> (the place where your explanation goes vague
+          is precisely the place you don't actually get it). You cannot hand-wave to a student the
+          way you hand-wave to yourself. The vagueness has nowhere to hide.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          After learning anything, write it up for an imaginary smart beginner — in your own words,
+          no jargon you can't unpack, with a worked example. The moment you reach for "it's
+          basically just…" and can't finish the sentence cleanly, you've found the part to go back
+          and actually learn.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 6. VOLUME -->
+  <section class="wrap">
+    <article class="module anchor-h" id="volume">
+      <div class="module__tag"><b>Move 06</b> · volume of deliberate effort</div>
+      <h3>Volume of deliberate effort beats cleverness</h3>
+
+      <p>
+        He is deflationary about talent. Expertise, in his telling, is mostly a function of
+        <em>how much deliberate work you put in</em> — not of innate gift, and not even primarily of
+        which sub-topic you pick. The number he reaches for is the familiar one, and he means it
+        literally.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>if you spend 10,000 hours of deliberate effort and work, you actually will become an
+        expert … the focus should be more on how much you do.</p>
+        <cite><a href="https://lexfridman.com/andrej-karpathy/" target="_blank" rel="noopener">Lex Fridman Podcast #333</a></cite>
+      </div>
+
+      <p>
+        And he insists the consolidation takes wall-clock time you can't shortcut. Difficulty now is
+        not a sign you're failing; it's the encoding happening.
+      </p>
+
+      <div class="quote">
+        <p>The brain really needs time to absorb material. Things that looked hard become easier
+        with time.</p>
+        <cite><a href="https://cs.stanford.edu/people/karpathy/advice.html" target="_blank" rel="noopener">Karpathy, "Advice for success"</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Skill is reps of <em>effortful</em> practice, integrated over time, with sleep doing the
+          consolidation between sessions. (It's not lost on him that this is the one thing humans
+          have and LLMs don't — he describes sleep as "distillation into the weights," with no
+          equivalent in a model whose weights freeze after training.) The practical consequence:
+          the lever you most control is total volume of deliberate effort, so optimize for
+          sustainable throughput, not for bursts of cleverness.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Stop hunting for the optimal resource or the clever shortcut and start banking hours of
+          real reps. Pick the difficulty that's uncomfortable but doable, show up daily, and let
+          time and sleep do the consolidation. Trust that "hard" decays into "easy" on a schedule
+          you can't rush but can rely on.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 7. CONDITIONS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="conditions">
+      <div class="module__tag"><b>Move 07</b> · protect the conditions</div>
+      <h3>Protect the conditions for deep work</h3>
+
+      <p>
+        The reps only count if they're deep, and depth is fragile. He's unusually vivid about this:
+        an interruption isn't a minor cost, it's damage — and even the <em>possibility</em> of one
+        is enough to wreck the state you need for hard thinking.
+      </p>
+
+      <div class="quote">
+        <p>Notifications. Masquerading as tiny and helpful but in reality psychologically invasive
+        and damaging to the brain — interrupting complex thought, forcing (expensive, taxing)
+        context switch, spiking dopamine, making thought reactive instead of proactive.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="quote quote--violet">
+        <p>Not sure if there is a name for … the feeling of a deep discomfort when the probability
+        of an interruption is &gt; 0 while trying to work. It's a kind of fear.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Complex thought builds a tall, fragile tower of context in working memory. An interruption
+          doesn't pause the tower — it collapses it, and rebuilding costs far more than the
+          interruption's clock time. Worse, a nonzero <em>chance</em> of interruption keeps part of
+          your attention permanently on guard, so you never reach full depth in the first place.
+          That's why he treats driving P(interruption) to literally zero as the precondition, not a
+          nicety.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Engineer interruption probability to zero for your deep blocks: notifications off, phone
+          in another room, comms batched to set times, a closed door. Guard long contiguous hours —
+          the value is in the <em>unbroken</em> duration. And watch for the productivity-shaped
+          procrastination he calls "loss addiction": refreshing dashboards and metrics is not work.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 8. PAST-YOU -->
+  <section class="wrap">
+    <article class="module anchor-h" id="past-you">
+      <div class="module__tag"><b>Move 08</b> · compare only to past-you</div>
+      <h3>Compare only to past-you</h3>
+
+      <p>
+        Step 3 of the recipe, and the one that keeps the whole engine running for years:
+        <em>"only compare yourself to younger you, never to others."</em> It reads like a wellness
+        platitude. It's actually an optimization decision.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>only compare yourself to younger you, never to others.</p>
+        <cite><a href="https://x.com/karpathy/status/1325154823856033793" target="_blank" rel="noopener">Karpathy on X, 2020</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Comparison to others is a terrible training signal: it's high-variance (it depends on who
+          you happen to see), it's confounded (their starting point and conditions aren't yours),
+          and it's demotivating in exactly the way that reduces the volume of reps that actually
+          drives progress. Comparison to past-you is a clean gradient — it measures <em>your</em>
+          trajectory, it's always available, and it compounds motivation instead of draining it.
+          The point of this whole guide isn't to <em>be</em> Karpathy; it's to run his loop on your
+          own life and out-improve last week's you.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== PROTOCOL -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-num">put it together</span>
+      <h2>The loop, as a weekly protocol</h2>
+    </div>
+    <div class="measure">
+      <p>
+        The eight moves aren't independent tips — they chain into one loop you can run on any
+        subject. Here it is as something you could literally start Monday:
+      </p>
+    </div>
+
+    <div class="ladder">
+      <div class="rung">
+        <span class="step">1 · aim</span>
+        <div><b>Pick a project just past your edge</b>
+        <p>Not a course — a concrete thing to build/solve. The slightly-too-hard one. (Move 03)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">2 · pull</span>
+        <div><b>Learn only what the wall in front of you requires</b>
+        <p>On demand, depth-first. Hit a wall → learn exactly that → keep moving. (Move 03)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">3 · guess</span>
+        <div><b>Predict before every reveal</b>
+        <p>Guess the next line, number, or output first. Mine the surprise. (Move 04)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">4 · build</span>
+        <div><b>Reconstruct the core from a blank file</b>
+        <p>If you can't rebuild a toy of it, you don't have it yet. (Moves 01–02)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">5 · teach</span>
+        <div><b>Write it up for an imaginary beginner</b>
+        <p>In your own words. The vague spot is the unlearned spot. (Move 05)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">6 · protect</span>
+        <div><b>Do all of it in unbroken, notification-free blocks</b>
+        <p>P(interruption) → 0. Bank the deliberate hours; let sleep consolidate. (Moves 06–07)</p></div>
+      </div>
+      <div class="rung">
+        <span class="step">7 · measure</span>
+        <div><b>Compare this week's you to last week's you</b>
+        <p>Never to others. That's the only gradient that compounds. (Move 08)</p></div>
+      </div>
+    </div>
+
+    <p class="pull">The goal isn't to <b>be</b> him. It's to run his <b>loop</b> — and beat last week's you.</p>
+
+    <div class="measure">
+      <p>
+        One line he's been amplifying lately makes a fitting exit — originally Brian Halligan's,
+        but Karpathy has turned it into a slogan for exactly this moment, when it's tempting to let
+        the models do the thinking:
+        <em>"You can outsource your thinking but you can't outsource your understanding."</em> This
+        page is how you keep the understanding. Next, point it at the right targets:
+        <a href="problem-finding.html">how he finds problems</a>.
+      </p>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="mental-os.html"><span class="k">← back</span><span class="t">The Mental Operating System</span></a>
+      <a class="next" href="problem-finding.html"><span class="k">next →</span><span class="t">How He Finds Problems</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

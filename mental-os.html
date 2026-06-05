@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Mental Operating System — Becoming Karpathy</title>
+<meta name="description" content="The cross-cutting cognitive primitives behind everything Andrej Karpathy does — compression, leaky abstractions, radical empiricism, analogy, the slider, the invariant — each with its mechanism and a drill." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html" aria-current="page">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">The spine · cross-cutting primitives</p>
+    <h1>The Mental <em>Operating System</em></h1>
+    <p class="lede">
+      Strip away the topics — vision, language, self-driving, education — and the same eight
+      moves run underneath all of them. These are the <strong>primitives his mind calls</strong>
+      no matter the domain. Learn these and the specific opinions become re-derivable.
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>The eight primitives</h4>
+      <ol>
+        <li><a href="#compression">Compression is the test of understanding</a></li>
+        <li><a href="#leaks">Every abstraction leaks — earn trust from the bottom</a></li>
+        <li><a href="#data">Become one with the data</a></li>
+        <li><a href="#analogy">Analogy as a tool — then audit the disanalogy</a></li>
+        <li><a href="#slider">Refuse binaries; build a slider</a></li>
+        <li><a href="#invariant">Separate the invariant from the contingent</a></li>
+        <li><a href="#quantify">Quantify to debug your intuition</a></li>
+        <li><a href="#name">Name the phenomenon</a></li>
+      </ol>
+    </nav>
+
+    <div class="measure">
+      <p>
+        It's tempting to treat a thinker as a bag of opinions. But opinions are outputs. What
+        you actually want is the <em>function that produced them</em> — the thing that will keep
+        generating good opinions after the facts have turned over. For Karpathy that function is
+        unusually legible, because he works in the open and keeps re-using the same handful of
+        operations. What follows is that function, factored into eight primitives. They compose;
+        the last section shows how.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 1. COMPRESSION -->
+  <section class="wrap">
+    <article class="module anchor-h" id="compression">
+      <div class="module__tag"><b>Primitive 01</b> · compression</div>
+      <h3>Compression is the test of understanding</h3>
+
+      <p>
+        Karpathy's signature artifact is the radically small implementation: an autograd engine
+        in ~100 lines (<code>micrograd</code>), a full GPT in ~300 (<code>minGPT</code>), a
+        trainable language model in one hackable file (<code>makemore</code>). The smallness is
+        not minimalism for style. It's an <strong>epistemic claim</strong>: the essential idea
+        is small, and if you can't make it small, you haven't found the essence yet.
+      </p>
+
+      <div class="quote">
+        <p>GPT is not a complicated model and this implementation is appropriately about 300
+        lines of code. All that's going on is that a sequence of indices feeds into a
+        Transformer, and a probability distribution over the next index in the sequence comes
+        out.</p>
+        <cite><a href="https://github.com/karpathy/minGPT" target="_blank" rel="noopener">minGPT README</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Compression forces a sort. To shrink a thing you must decide, line by line, what is
+          <em>essential</em> (keep) versus <em>incidental</em> (cut) — and that sort is exactly
+          what understanding <em>is</em>. A 300-line GPT and a 30,000-line one describe the same
+          object; the difference is that the author of the small one knows which 29,700 lines
+          were scaffolding. You can't fake the sort. That's why "rewrite it small" is a lie
+          detector for your own comprehension.
+        </p>
+      </div>
+
+      <p>
+        Notice the through-line to his teaching: <code>micrograd → makemore → nanoGPT → llm.c</code>
+        is one continuous re-derivation of the modern stack, and each rung <em>removes</em> a
+        layer of magic rather than adding a feature. He teaches by subtraction. The PyTorch you
+        use every day is revealed, afterward, as the same scalar autograd you built by hand —
+        just scaled.
+      </p>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          For anything you claim to understand, set the bar at: <strong>can I rebuild a faithful
+          toy of it from a blank file?</strong> The part that compresses cleanly is the concept.
+          The part that bloats and resists is where your understanding is still fake — go there.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          Pick one library function you call weekly without thinking — <code>softmax</code>,
+          a router, an ORM query builder, <code>git rebase</code>. Reimplement its core in under
+          50 lines from scratch, no peeking. Count what you got wrong. That count is your real
+          comprehension gap.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 2. LEAKS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="leaks">
+      <div class="module__tag"><b>Primitive 02</b> · leaky abstractions</div>
+      <h3>Every abstraction leaks — earn trust from the bottom</h3>
+
+      <p>
+        The single most repeated idea in his corpus is that the convenient interface lies to you.
+        Backprop "just works" — until your network silently won't learn and the cause is a
+        mechanical fact about gradient flow you can only see one level down. His response is not
+        to memorize fixes; it's to <strong>build the layer below by hand</strong> so its failure
+        modes become visible.
+      </p>
+
+      <div class="quote">
+        <p>The problem with Backpropagation is that it is a leaky abstraction. … it is easy to
+        fall into the trap of abstracting away the learning process — believing that you can
+        simply stack arbitrary layers together and backprop will "magically make them work."</p>
+        <cite><a href="https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b" target="_blank" rel="noopener">"Yes you should understand backprop," 2016</a></cite>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 800 300" role="img" aria-label="An abstraction stack with a leak propagating downward">
+          <text x="24" y="34" class="svg-dim">your_model.fit()  —  &quot;it ran without error&quot;</text>
+          <!-- stack -->
+          <g>
+            <rect class="svg-box" x="24" y="50" width="520" height="38" rx="7"/>
+            <text class="svg-label" x="40" y="74">Your code  ·  loss isn't going down</text>
+            <rect class="svg-box" x="24" y="96" width="520" height="38" rx="7"/>
+            <text class="svg-label" x="40" y="120">Framework (PyTorch / Keras)</text>
+            <rect class="svg-box" x="24" y="142" width="520" height="38" rx="7"/>
+            <text class="svg-label" x="40" y="166">Autograd — the chain rule, automated</text>
+            <rect class="svg-box" x="24" y="188" width="520" height="38" rx="7"/>
+            <text class="svg-label" x="40" y="212">Gradient flow — sigmoids saturate, ReLUs die</text>
+            <rect class="svg-box" x="24" y="234" width="520" height="38" rx="7"/>
+            <text class="svg-dim" x="40" y="258">Linear algebra · hardware</text>
+          </g>
+          <!-- leak arrow -->
+          <line x1="660" y1="60" x2="660" y2="250" class="svg-stroke-amber" stroke-width="2" stroke-dasharray="4 5"/>
+          <polygon points="660,262 654,250 666,250" class="svg-amber"/>
+          <text class="svg-amber" x="584" y="150" font-family="JetBrains Mono" font-size="12">the bug</text>
+          <text class="svg-amber" x="584" y="168" font-family="JetBrains Mono" font-size="12">lives here,</text>
+          <text class="svg-amber" x="584" y="186" font-family="JetBrains Mono" font-size="12">not up top</text>
+        </svg>
+        <figcaption>The error surfaces at the top; its cause is two layers down. Only someone who built that layer can see it.</figcaption>
+      </figure>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          An abstraction is a promise that you can ignore what's underneath. The promise holds
+          right up until it doesn't, and the failures cluster precisely at the seams the
+          abstraction was hiding. So "understanding X" is operational, not verbal: it means you
+          can <em>predict and diagnose X's failure modes</em>. Reciting the chain rule is not
+          understanding backprop; knowing why a saturated <code>tanh</code> kills upstream
+          learning is.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          For every abstraction you lean on daily, know one layer down well enough to name a
+          specific way it leaks. If you can't name the leak, you haven't earned the right to
+          trust the interface — you're just hoping.
+        </p>
+      </div>
+      <p class="dim" style="font-size:0.94rem">
+        This primitive gets its own full treatment as a debugging discipline in
+        <a href="debugging-and-craft.html">How He Debugs &amp; Builds</a>.
+      </p>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 3. DATA -->
+  <section class="wrap">
+    <article class="module anchor-h" id="data">
+      <div class="module__tag"><b>Primitive 03</b> · radical empiricism</div>
+      <h3>Become one with the data</h3>
+
+      <p>
+        Before he touches model code, he looks. Not at metrics — at the raw examples, thousands
+        of them, by hand. The instinct is that <strong>reality is higher-resolution than your
+        mental model of it</strong>, and the cheapest way to upgrade the model is to put your eyes
+        on the ground truth.
+      </p>
+
+      <div class="quote">
+        <p>The first step to training a neural net is to not touch any neural net code at all and
+        instead begin by thoroughly inspecting your data. … I like to spend copious amount of
+        time (measured in units of hours) scanning through thousands of examples.</p>
+        <cite><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks," 2019</a></cite>
+      </div>
+
+      <div class="quote quote--cyan">
+        <p>When you sort your dataset descending by loss you are guaranteed to find something
+        unexpected, strange and helpful.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Theory-first reasoning compounds the errors already in your priors — you reason
+          confidently from a wrong premise and never find out. Data-first reasoning injects
+          ground truth that you didn't generate, so it can <em>surprise</em> you, and surprise is
+          the only thing that updates a model. "Sort by loss" is a precision instrument: it points
+          your scarce attention straight at the examples where your current understanding is most
+          wrong.
+        </p>
+      </div>
+
+      <p>
+        The corollary is his theory of progress in any empirical field: it's roughly proportional
+        to <em>experimental throughput</em> — how many cheap experiments you can run and read.
+        Don't over-plan the one big run; make it trivial to launch a hundred small ones and stare
+        at the plots.
+      </p>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Before theorizing about any system you own — a dataset, a funnel, a codebase, a market —
+          look at the raw units with your own eyes first. Then build the instrument that
+          <em>shows</em> you the answer instead of arguing about whether your pipeline is correct.
+          And sort by failure: read the worst 50 cases by hand.
+        </p>
+      </div>
+      <p class="dim" style="font-size:0.94rem">
+        Expanded into a full method in
+        <a href="debugging-and-craft.html">How He Debugs &amp; Builds</a>.
+      </p>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 4. ANALOGY -->
+  <section class="wrap">
+    <article class="module anchor-h" id="analogy">
+      <div class="module__tag"><b>Primitive 04</b> · analogy &amp; disanalogy</div>
+      <h3>Analogy as a tool — then audit the disanalogy</h3>
+
+      <p>
+        His most quoted ideas are analogies: the LLM as the <em>kernel of an operating system</em>,
+        the weights as a <em>lossy zip file of the internet</em>, training as <em>summoning ghosts,
+        not breeding animals</em>. An analogy is a power move because it ports an entire pre-built
+        reasoning structure onto a new thing for free. But he does the second half that most people
+        skip: he <strong>hunts where the analogy breaks</strong>, because the break is the new
+        physics.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>I'm very careful to make analogies to animals because they came about by a very
+        different optimization process. Animals are evolved, and they come with a huge amount of
+        hardware that's built in. … We're not building animals. We're building ghosts or spirits.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Mapping a new system onto a familiar one (LLM → OS) lets you transfer a whole web of
+          inferences at once: if the context window is "RAM," you immediately expect it to be
+          finite, valuable, and worth managing. That's enormous leverage. But every analogy is
+          lossy by construction, and the lossy part is where naïve transfer will burn you. So the
+          disanalogy isn't a caveat — it's <em>the most information-rich part of the map</em>.
+          "Ghosts, not animals" is an entire research thesis compressed into where the brain
+          analogy fails.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Two-step every new thing. <strong>(1)</strong> "What is this most like?" — map the parts
+          onto the known system to bootstrap intuition fast. <strong>(2)</strong> "Where does the
+          analogy break?" — and treat that seam as the real subject. Most people stop after step
+          one and then over-trust the metaphor.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          Take a tool you adopted recently. Write its single best one-line analogy. Then write
+          three specific places that analogy will mislead someone who takes it literally. The
+          third one is usually the insight.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 5. SLIDER -->
+  <section class="wrap">
+    <article class="module anchor-h" id="slider">
+      <div class="module__tag"><b>Primitive 05</b> · refuse binaries</div>
+      <h3>Refuse binaries; build a slider</h3>
+
+      <p>
+        Watch how he reframes loaded either/or questions. "Will AI replace humans?" becomes an
+        <em>autonomy slider</em> the human holds. "Will AI replace teachers?" becomes
+        <em>teacher + AI</em>, where you decompose the role and hand each part to whoever does it
+        best. The instinct is that most binaries are false dichotomies hiding a continuum, and the
+        design win is to <strong>expose the continuum as a control</strong>.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 800 150" role="img" aria-label="An autonomy slider from manual to autonomous with the human in control">
+          <text x="24" y="34" class="svg-dim">the autonomy slider — you set it per task</text>
+          <line x1="60" y1="86" x2="740" y2="86" stroke="var(--line-strong)" stroke-width="3"/>
+          <circle cx="320" cy="86" r="13" class="svg-amber"/>
+          <circle cx="320" cy="86" r="20" fill="none" class="svg-stroke-amber" stroke-width="2" opacity="0.5"/>
+          <g font-family="JetBrains Mono" font-size="12">
+            <text class="svg-dim" x="60" y="120">manual</text>
+            <text class="svg-dim" x="180" y="120">autocomplete</text>
+            <text class="svg-label" x="285" y="120">supervised</text>
+            <text class="svg-dim" x="470" y="120">partial agent</text>
+            <text class="svg-dim" x="660" y="120">autonomous</text>
+          </g>
+          <text class="svg-amber" x="285" y="64" font-family="JetBrains Mono" font-size="12">human holds the dial</text>
+        </svg>
+        <figcaption>Not "human or AI" — a dial you tune to the cost of being wrong. The interesting work is keeping the loop fast and the human in control.</figcaption>
+      </figure>
+
+      <div class="quote">
+        <p>You are in charge of the autonomy slider. … It's less Iron Man robots and more Iron
+        Man suits that you want to build.</p>
+        <cite><a href="https://www.ycombinator.com/library/MW-andrej-karpathy-software-is-changing-again" target="_blank" rel="noopener">"Software Is Changing (Again)," YC, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          A binary forces a single global bet; a slider lets you set the right level
+          <em>per situation</em>, matched to the cost of being wrong. It also relocates the design
+          problem from "build the perfect autonomous thing" (rarely achievable) to "make the
+          human's generation-verification loop fast" (almost always achievable, and shippable
+          today). You stop optimizing the endpoint and start optimizing the loop.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          When you catch yourself in "should it be X or Y," stop and ask: <strong>what's the dial
+          between X and Y, and who holds it?</strong> Then design the dial and the verification
+          loop around it. This applies far beyond AI — to delegation, to product scope, to how
+          much you automate your own workflow.
+        </p>
+      </div>
+      <p class="dim" style="font-size:0.94rem">
+        See the slider applied to AI products in
+        <a href="ai-worldview.html">His Mental Models of AI</a>.
+      </p>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 6. INVARIANT -->
+  <section class="wrap">
+    <article class="module anchor-h" id="invariant">
+      <div class="module__tag"><b>Primitive 06</b> · invariant vs contingent</div>
+      <h3>Separate the invariant from the contingent</h3>
+
+      <p>
+        When he reproduced Yann LeCun's 1989 ConvNet and then looked 33 years forward, the whole
+        exercise was an act of separation: which parts of deep learning are <em>durable</em> and
+        which are <em>just today's dressing</em>? His answer — the method (end-to-end
+        differentiable optimization) barely changes; <strong>scale is the real lever</strong> — is
+        the scaling-pilled worldview, made historical and concrete.
+      </p>
+
+      <div class="quote">
+        <p>Not much has changed in 33 years on the macro level. We're still setting up
+        differentiable neural net architectures … and optimizing them end-to-end with
+        backpropagation. … 2055 neural nets are basically the same as 2022 neural nets on the
+        macro level, except bigger.</p>
+        <cite><a href="https://karpathy.github.io/2022/03/14/lecun1989/" target="_blank" rel="noopener">"Deep Neural Nets: 33 Years Ago…," 2022</a></cite>
+      </div>
+
+      <p>
+        The same blade cuts the present. <strong>Capability is not reliability. A demo is not a
+        product.</strong> The thing that looks done at 90% is only the first of many "nines," and
+        each nine costs about the same as the last.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>It's a march of nines. … When you get a demo and something works 90% of the time,
+        that's just the first nine. Then you need the second nine, a third nine, a fourth nine.
+        … I'm very unimpressed by demos.</p>
+        <cite><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel interview, 2025</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Progress narratives blur two different variables: the durable mechanism and the
+          contingent surface. If you can isolate the invariant, you can <em>predict the future</em>
+          (bet on scale, not on this month's architecture). If you can isolate reliability from
+          capability, you can <em>discount the hype</em> (the demo proves capability; only the
+          march of nines proves a product). This is the engine behind his calibrated optimism:
+          bullish on the paradigm, bearish on the timeline.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          For any trend, ask two questions. <strong>"What's the invariant, and what's just current
+          dressing?"</strong> — bet on the first. <strong>"This works in the demo; how many nines
+          to a product?"</strong> — and price the gap honestly. Treat "works 90% of the time" as
+          the <em>start</em> of the work, not the end.
+        </p>
+      </div>
+      <p class="dim" style="font-size:0.94rem">
+        The march of nines and the decade-of-agents thesis are unpacked in
+        <a href="ai-worldview.html">His Mental Models of AI</a>.
+      </p>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 7. QUANTIFY -->
+  <section class="wrap">
+    <article class="module anchor-h" id="quantify">
+      <div class="module__tag"><b>Primitive 07</b> · quantify the intuition</div>
+      <h3>Quantify to debug your intuition</h3>
+
+      <p>
+        Over and over he kills a vague feeling with a rough number. The feeling that an ambitious
+        problem must be proportionally harder? He puts a figure on it and the feeling collapses.
+        The mystique of "training a ChatGPT"? He prices it at <strong>$100</strong> and the
+        mystique evaporates. Intuition runs on vibes and is badly miscalibrated about magnitude;
+        a back-of-envelope estimate is a cheap falsification test that overrides the vibe.
+      </p>
+
+      <div class="quote">
+        <p>A 10x more important problem intuitively feels 10x harder (or 10x less likely) to
+        achieve. This is a fallacy — in my experience a 10x more important problem is at most 2-3x
+        harder to achieve.</p>
+        <cite><a href="https://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <div class="stat">
+        <div><div class="big">2–3×</div><div class="lbl">how much harder a 10× problem actually is</div></div>
+        <div><div class="big">10,400</div><div class="lbl">hours in a PhD — "exactly the amount of time to become an expert"</div></div>
+        <div><div class="big">$100</div><div class="lbl">to train a talkable ChatGPT clone end-to-end (nanochat)</div></div>
+        <div><div class="big">4.09→1.59%</div><div class="lbl">error, just from 33 years of training tricks on the same data</div></div>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Your gut estimates magnitude by feel, and feel is anchored on salience, not on math —
+          so it's reliably wrong about anything exponential, anything scaling, anything you've
+          never measured. A one-significant-figure estimate doesn't have to be accurate to be
+          useful; it just has to be accurate enough to <em>contradict the vibe</em> and force a
+          recompute. The number is a debugger for the intuition.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          The next time you feel a strong "that's way too hard / too expensive / too slow," stop
+          and estimate it to one significant figure before you act on the feeling. Half the time
+          the number will tell you the feeling was wrong — and that's the half where the
+          opportunity is.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 8. NAME -->
+  <section class="wrap">
+    <article class="module anchor-h" id="name">
+      <div class="module__tag"><b>Primitive 08</b> · naming</div>
+      <h3>Name the phenomenon</h3>
+
+      <p>
+        "Software 2.0." "Software 3.0." "Vibe coding." "Jagged intelligence." "The march of
+        nines." "People spirits." His most viral contributions are often just the
+        <strong>right name attached to a pattern everyone half-noticed</strong>. The name isn't
+        decoration on the model — for a fuzzy emergent phenomenon, the name <em>is</em> the model:
+        it draws the boundary, makes the thing thinkable, and lets it spread.
+      </p>
+
+      <div class="quote">
+        <p>Jagged Intelligence — the word I came up with to describe the (strange, unintuitive)
+        fact that state of the art LLMs can both perform extremely impressive tasks … while
+        simultaneously struggle with some very dumb problems.</p>
+        <cite><a href="https://x.com/karpathy/status/1816531576228053133" target="_blank" rel="noopener">Karpathy on X, 2024</a></cite>
+      </div>
+
+      <p>
+        Pair this with a stylistic rule he states explicitly: prefer the strong, clear claim over
+        the hedged one. A statement understood to be "90% true" with the exceptions left as
+        footnotes carries far more signal than a paragraph of qualifications.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>It would be best if people made strong statements that are understood to be only 90%
+        true, and ignore the counterexample police. This saves time and makes direction of
+        statements clear.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Naming forces you to delineate a concept's edges — you can't name what you can't
+          bound — so the act of naming sharpens the idea even for you. And a good name is a
+          <em>handle</em>: it compresses a complex pattern into a token others can pick up, carry,
+          and build on. "Jagged intelligence" turned a throwaway anecdote (an LLM says 9.11 &gt;
+          9.9) into a reusable model of machine cognition that thousands now reason with.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          When you notice a pattern recurring in your work that nobody around you has named — name
+          it, crisply, in one sentence. Then make the strong version of the claim and let the
+          exceptions be footnotes. Naming is how a private observation becomes a tool other people
+          (and your future self) can use.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== SYNTHESIS -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-num">synthesis</span>
+      <h2>They aren't a list — they're a loop</h2>
+    </div>
+    <div class="measure">
+      <p>
+        Laid out as eight bullets, these look like a menu. In his head they run as a cycle — a
+        generate-and-test loop that turns a flicker of curiosity into a durable idea, and then
+        into a thing he ships and teaches. Roughly:
+      </p>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 820 240" role="img" aria-label="The loop: notice, look, compress, probe, name, claim, iterate">
+        <g font-family="JetBrains Mono" font-size="12.5">
+          <!-- row of stations -->
+          <g>
+            <rect class="svg-box" x="20"  y="70" width="118" height="56" rx="9"/>
+            <text class="svg-amber" x="34" y="94">① notice</text>
+            <text class="svg-dim"   x="34" y="113">surprise</text>
+
+            <rect class="svg-box" x="158" y="70" width="118" height="56" rx="9"/>
+            <text class="svg-amber" x="172" y="94">② look</text>
+            <text class="svg-dim"   x="172" y="113">at the data</text>
+
+            <rect class="svg-box" x="296" y="70" width="118" height="56" rx="9"/>
+            <text class="svg-amber" x="310" y="94">③ compress</text>
+            <text class="svg-dim"   x="310" y="113">build a toy</text>
+
+            <rect class="svg-box" x="434" y="70" width="118" height="56" rx="9"/>
+            <text class="svg-amber" x="448" y="94">④ probe</text>
+            <text class="svg-dim"   x="448" y="113">find the leak</text>
+
+            <rect class="svg-box" x="572" y="70" width="118" height="56" rx="9"/>
+            <text class="svg-amber" x="586" y="94">⑤ name</text>
+            <text class="svg-dim"   x="586" y="113">+ claim it</text>
+          </g>
+          <!-- arrows between -->
+          <g stroke="var(--line-strong)" stroke-width="2" fill="none">
+            <line x1="138" y1="98" x2="156" y2="98"/><polygon points="158,98 148,93 148,103" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="276" y1="98" x2="294" y2="98"/><polygon points="296,98 286,93 286,103" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="414" y1="98" x2="432" y2="98"/><polygon points="434,98 424,93 424,103" fill="var(--ink-faint)" stroke="none"/>
+            <line x1="552" y1="98" x2="570" y2="98"/><polygon points="572,98 562,93 562,103" fill="var(--ink-faint)" stroke="none"/>
+          </g>
+          <!-- return loop -->
+          <path d="M 690 70 C 760 20, 760 20, 690 20 L 110 20 C 40 20, 40 70, 108 70"
+                fill="none" class="svg-stroke-cyan" stroke-width="2" stroke-dasharray="5 5"/>
+          <polygon points="108,70 118,64 116,76" class="svg-cyan"/>
+          <text class="svg-cyan" x="330" y="14">iterate — each pass sharper, smaller, more true</text>
+          <!-- ground rule -->
+          <text class="svg-dim" x="20" y="168">running underneath every box:  quantify the intuition · separate invariant from contingent · refuse binaries</text>
+          <text class="svg-dim" x="20" y="206" font-size="11">…and the whole loop only counts once you can rebuild the result from a blank file.</text>
+        </g>
+      </svg>
+      <figcaption>The eight primitives composed: a generate-and-test loop from curiosity → shipped, teachable idea.</figcaption>
+    </figure>
+
+    <div class="measure">
+      <p>
+        He <strong>notices</strong> a surprise (RNNs producing near-Shakespeare; an LLM failing at
+        9.11 vs 9.9). He <strong>looks</strong> at the raw data instead of theorizing. He
+        <strong>compresses</strong> the phenomenon to a toy he can build and run. He
+        <strong>probes</strong> it for where the easy story leaks. He <strong>names</strong> what
+        he found and states it strongly. And then he goes around again — each loop smaller, sharper,
+        truer. Underneath every step, three habits never switch off: quantify the gut, split the
+        invariant from the dressing, and turn every binary into a dial.
+      </p>
+      <p>
+        That's the operating system. The next four rooms are this loop applied to specific
+        domains — how he <a href="how-he-learns.html">learns</a>, how he
+        <a href="problem-finding.html">finds problems</a>, how he
+        <a href="debugging-and-craft.html">debugs and builds</a>, and what it has produced as a
+        <a href="ai-worldview.html">worldview about AI</a>.
+      </p>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="index.html"><span class="k">← back</span><span class="t">The premise</span></a>
+      <a class="next" href="how-he-learns.html"><span class="k">next →</span><span class="t">How He Learns</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

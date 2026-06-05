@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Becoming Karpathy — A Field Guide to How His Mind Works</title>
+<meta name="description" content="A teardown of how Andrej Karpathy thinks — the repeatable mental moves behind his research, teaching, and worldview — rebuilt from his own words so you can install them yourself." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="dot"></span>becoming_<b>karpathy</b>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============================================================= HERO -->
+  <header class="hero wrap">
+    <p class="eyebrow">Reverse-engineering a mind · a field guide</p>
+    <h1>Becoming <em>Karpathy</em></h1>
+    <p class="lede">
+      Not his biography. Not a reading list. This is a <strong>teardown of how Andrej
+      Karpathy's mind actually works</strong> — the small set of repeatable mental moves
+      behind the research, the teaching, and the worldview — rebuilt from his own words
+      so you can install them in your own head.
+    </p>
+
+    <div class="chips" style="margin-top:28px">
+      <span class="chip chip--amber">how he thinks</span>
+      <span class="chip">how he learns</span>
+      <span class="chip">how he finds problems</span>
+      <span class="chip">how he debugs reality</span>
+      <span class="chip chip--cyan">what he believes about AI</span>
+    </div>
+  </header>
+
+  <!-- ========================================================== PREMISE -->
+  <section class="wrap measure" style="margin-top:34px">
+    <div class="callout callout--note">
+      <span class="callout__label">The premise</span>
+      <p>
+        From the outside, Karpathy's output looks like raw talent: the cleanest explanation
+        of backprop on the internet, GPT compressed into 300 readable lines, a worldview
+        ("Software 2.0," "Software 3.0," "the march of nines") that keeps turning out to be
+        early and right. From the inside it's something more useful to you — a
+        <strong>compact, learnable operating system</strong> of maybe a dozen mental moves,
+        applied relentlessly. This guide extracts those moves from his primary sources and
+        turns each one into something you can practice.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================== THESIS -->
+  <section class="wrap" style="margin-top:56px">
+    <div class="section-head">
+      <span class="section-num">01 — the core idea</span>
+      <h2>A mind is a set of operations, not a stack of facts</h2>
+    </div>
+    <div class="measure">
+      <p>
+        The mistake is to try to memorize what Karpathy <em>knows</em>. Knowledge ages;
+        the transformer he taught in 2022 is already three architectural fashions old. What
+        doesn't age is the <strong>way he generates and tests ideas</strong> — and that part
+        is small enough to learn.
+      </p>
+      <p>
+        Read enough of his blogs, talks, and threads and the same handful of moves repeat in
+        every domain. He compresses a thing to its smallest runnable core. He distrusts any
+        abstraction he hasn't personally seen leak. He looks at the raw data with his own eyes
+        before he theorizes. He coins a sticky name for a new phenomenon and the name becomes
+        the model. He refuses either/or framings and builds a dial instead. These aren't
+        topics — they're <strong>reusable cognitive primitives</strong>, and they're what the
+        rest of this guide installs.
+      </p>
+    </div>
+    <p class="pull">His genius isn't a <b>secret</b>. It's a <b>method</b>, applied without exceptions.</p>
+  </section>
+
+  <!-- ===================================================== 12 PRIMITIVES -->
+  <section class="wrap wrap--wide" style="margin-top:64px">
+    <div class="wrap" style="padding:0">
+      <div class="section-head">
+        <span class="section-num">02 — the operating system</span>
+        <h2>Twelve primitives, in one screen</h2>
+        <p class="dim measure">
+          The whole method, compressed the way he'd compress it. Each one is explored in depth
+          on the page it links to. If you only remember twelve things, remember these.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid--3" style="margin-top:30px">
+
+      <div class="card">
+        <span class="card__kicker">01 · learn</span>
+        <h3>Build to understand</h3>
+        <p>"What I cannot create, I do not understand." If you can't rewrite it from a blank
+        file, you don't understand it — you've only met it.</p>
+        <a class="go" href="how-he-learns.html">Learn</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">02 · learn</span>
+        <h3>Reading is entertainment</h3>
+        <p>Consuming an explanation feels like learning and isn't. Replication is learning.
+        Exercise &gt; reading, always.</p>
+        <a class="go" href="how-he-learns.html">Learn</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">03 · learn</span>
+        <h3>Predict before you absorb</h3>
+        <p>Never take in information without guessing it first. The surprise tells you exactly
+        where your model of the world was wrong.</p>
+        <a class="go" href="how-he-learns.html">Learn</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">04 · find problems</span>
+        <h3>The outer loop is the job</h3>
+        <p>Solving is the easy inner loop. Choosing <em>what</em> is worth solving — and what's
+        ripe — is where the leverage hides.</p>
+        <a class="go" href="problem-finding.html">Find problems</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">05 · find problems</span>
+        <h3>Ambition is nearly free</h3>
+        <p>A 10× more important problem feels 10× harder. It's at most 2–3× harder. So pick the
+        ambitious version — given a real attack.</p>
+        <a class="go" href="problem-finding.html">Find problems</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">06 · find problems</span>
+        <h3>Hunt leaky abstractions</h3>
+        <p>Your own confusion is a sensor. Where the standard story is hand-wavy or wrong, that's
+        a problem worth your time. Build the thing you wished existed.</p>
+        <a class="go" href="problem-finding.html">Find problems</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">07 · debug reality</span>
+        <h3>Become one with the data</h3>
+        <p>Before touching the model, scan thousands of raw examples by hand. The failure and
+        the truth both live in the data, not the code.</p>
+        <a class="go" href="debugging-and-craft.html">Debug &amp; build</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">08 · debug reality</span>
+        <h3>Distrust silent success</h3>
+        <p>Neural nets fail without throwing. "It ran" is almost no evidence. Be paranoid;
+        instrument everything; verify each claim with a tiny experiment.</p>
+        <a class="go" href="debugging-and-craft.html">Debug &amp; build</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">09 · debug reality</span>
+        <h3>Compress to the core</h3>
+        <p>Force the idea into ~100 lines. If it won't compress, you don't understand it yet.
+        Compression <em>is</em> the test of understanding.</p>
+        <a class="go" href="debugging-and-craft.html">Debug &amp; build</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">10 · worldview</span>
+        <h3>Name the phenomenon</h3>
+        <p>Coin the compressing label — Software 3.0, people spirits, the march of nines. The
+        right name <em>is</em> the mental model, and it travels.</p>
+        <a class="go" href="ai-worldview.html">AI worldview</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">11 · worldview</span>
+        <h3>Refuse binaries; build a slider</h3>
+        <p>Not human-or-AI but an autonomy dial the human holds. Not teacher-or-AI but
+        teacher+AI. Optimize the loop, not the endpoint.</p>
+        <a class="go" href="ai-worldview.html">AI worldview</a>
+      </div>
+
+      <div class="card">
+        <span class="card__kicker">12 · worldview</span>
+        <h3>Separate capability from reliability</h3>
+        <p>Bullish on the paradigm, skeptical on the timeline. A demo is the first nine; a
+        product is the march to the last nine. Mind the gap.</p>
+        <a class="go" href="ai-worldview.html">AI worldview</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================== MAP -->
+  <section class="wrap" style="margin-top:72px">
+    <div class="section-head">
+      <span class="section-num">03 — the map</span>
+      <h2>Six rooms to walk through</h2>
+      <p class="dim measure">
+        Read in order for the full argument, or jump to whatever you need today. The first room
+        is the synthesis; the rest are the primitives in depth.
+      </p>
+    </div>
+
+    <div class="grid grid--2" style="margin-top:28px">
+      <a class="card" href="mental-os.html">
+        <span class="card__kicker">the spine</span>
+        <h3>The Mental Operating System</h3>
+        <p>The whole method in one place — the cross-cutting moves that show up in everything he
+        does, each with its mechanism and a drill. Start here.</p>
+        <span class="go">Open</span>
+      </a>
+      <a class="card" href="how-he-learns.html">
+        <span class="card__kicker">install his learning</span>
+        <h3>How He Learns</h3>
+        <p>Build-to-understand, predict-before-absorb, depth-first on demand, teach-to-finish.
+        The most directly copyable part of him — a protocol you can run this week.</p>
+        <span class="go">Open</span>
+      </a>
+      <a class="card" href="problem-finding.html">
+        <span class="card__kicker">develop taste</span>
+        <h3>How He Finds Problems</h3>
+        <p>The outer loop, Hamming's "reasonable attack," why ambition is cheap, and hunting the
+        leaky abstraction. Where to point all that capability.</p>
+        <span class="go">Open</span>
+      </a>
+      <a class="card" href="debugging-and-craft.html">
+        <span class="card__kicker">method in action</span>
+        <h3>How He Debugs &amp; Builds</h3>
+        <p>"A Recipe for Training Neural Networks" as a thinking discipline — paranoia,
+        instrumentation, overfit-one-batch — plus the build-from-scratch ladder. The technical
+        case study.</p>
+        <span class="go">Open</span>
+      </a>
+      <a class="card" href="ai-worldview.html">
+        <span class="card__kicker">what he believes</span>
+        <h3>His Mental Models of AI</h3>
+        <p>Software 1.0 → 2.0 → 3.0, the LLM OS, ghosts-not-animals, the march of nines, jagged
+        intelligence. Not the takes — the <em>machinery</em> that generates them.</p>
+        <span class="go">Open</span>
+      </a>
+      <a class="card" href="sources.html">
+        <span class="card__kicker">go to the primaries</span>
+        <h3>Primary Sources &amp; Quote Vault</h3>
+        <p>Every blog, talk, repo, and line quoted here, organized and linked. Don't take our
+        word for it — read him directly. This is the launchpad.</p>
+        <span class="go">Open</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================================================= HOW TO USE -->
+  <section class="wrap" style="margin-top:72px">
+    <div class="section-head">
+      <span class="section-num">04 — how to use this</span>
+      <h2>Use his method to learn his method</h2>
+    </div>
+    <div class="measure">
+      <p>
+        There's a trap built into a guide like this: reading it will feel like progress.
+        Karpathy himself would tell you that's an illusion —
+        <em>"just reading a book is not learning but entertainment."</em> So treat these pages
+        the way he treats a paper he respects: as something to <strong>reimplement</strong>, not
+        admire.
+      </p>
+    </div>
+
+    <div class="callout callout--install">
+      <span class="callout__label">▶ run this, don't just read it</span>
+      <ul style="margin-bottom:0">
+        <li><strong>Predict, then read.</strong> At each principle, pause and guess how it'll
+          cash out before you read on. The gap is the lesson.</li>
+        <li><strong>Pick one primitive per week</strong> and force it into a real project — not a
+          toy exercise. The drills on each page are starting points.</li>
+        <li><strong>Teach it back.</strong> After each room, write the idea in your own words for
+          an imaginary student. If you can't, you haven't finished learning it.</li>
+        <li><strong>Compare only to last week's you.</strong> Not to Karpathy. The point isn't to
+          be him; it's to run his loop on your own life.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout--warn">
+      <span class="callout__label">⚠ on fidelity</span>
+      <p style="margin-bottom:0">
+        Every quotation in this guide is verbatim from a primary source and linked on the
+        <a href="sources.html">Sources</a> page. Where a line is commonly misattributed to him
+        we say so (for example, "it's not your fault but it is your responsibility" is
+        <em>not</em> his). This is a living document — a strong-but-90%-true first pass, in his
+        own preferred style. Corrections improve it.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================== FOOTER -->
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>
+        A field guide to how Andrej Karpathy thinks, built from his primary sources. The goal
+        isn't to know what he knows — it's to run the loop he runs.
+      </p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+        <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Zero to Hero ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

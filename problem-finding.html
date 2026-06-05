@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How He Finds Problems — Becoming Karpathy</title>
+<meta name="description" content="Taste and the outer loop — how Andrej Karpathy chooses what to work on. The selection of problems, not their solution, is where almost all the leverage lives. Seven primitives, each with its mechanism and a drill." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html" aria-current="page">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">Taste · the outer loop</p>
+    <h1>How He Finds <em>Problems</em></h1>
+    <p class="lede">
+      Everyone obsesses over how to solve problems. Karpathy's edge is one level up: he is
+      ruthless about <strong>which problems to solve at all</strong>. Solving is the easy inner
+      loop. Choosing is the outer loop — and that's where the entire return on a career is decided.
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>The seven moves of taste</h4>
+      <ol>
+        <li><a href="#outer-loop">The outer loop is the job</a></li>
+        <li><a href="#attack">Importance needs an attack</a></li>
+        <li><a href="#ambition">Ambition is nearly free</a></li>
+        <li><a href="#gaps">Hunt the leaky abstraction; build what you wish existed</a></li>
+        <li><a href="#wonder">Follow surprise — wonder is a research instrument</a></li>
+        <li><a href="#fertile">Think several steps ahead; pick fertile problems</a></li>
+        <li><a href="#taste">Taste is apprenticed, not innate</a></li>
+      </ol>
+    </nav>
+
+    <div class="measure">
+      <p>
+        A solved problem returns its value once. A <em>well-chosen</em> problem returns value
+        before you write a line of code — and keeps paying out long after, in the follow-on work
+        and the reputation it unlocks. So the highest-leverage skill is not solving; it's
+        <strong>selection</strong>. Karpathy calls this the outer loop, and he treats it as a
+        trainable classifier: a learned sense of which candidate problems are important, ripe, and
+        attackable. What follows is that classifier, factored into seven moves. They're not a
+        ranking — they're filters you run a candidate idea through, and the closing one is the
+        good news: this taste is <em>learnable</em>.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 1. OUTER LOOP -->
+  <section class="wrap">
+    <article class="module anchor-h" id="outer-loop">
+      <div class="module__tag"><b>Primitive 01</b> · the outer loop</div>
+      <h3>The outer loop is the job</h3>
+
+      <p>
+        Most people picture research and engineering as a stream of problems to be cracked. That's
+        the <em>inner</em> loop, and Karpathy is blunt that it's the easy part. The work that
+        actually distinguishes people happens in the loop that wraps it — the continuous, deciding
+        question of what to point the inner loop at in the first place.
+      </p>
+
+      <div class="quote">
+        <p>You're not just solving problems — that's merely the simple inner loop. You spend most
+        of your time on the outer loop, figuring out what problems are worth solving and what
+        problems are ripe for solving.</p>
+        <cite><a href="http://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <p class="pull">Effort spent on the <b>wrong</b> problem returns zero — no matter how well you execute it.</p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Think in expected value. Your output is roughly <em>problem value × execution quality</em>.
+          Execution is bounded — even a heroic effort multiplies by some finite factor. But problem
+          value spans <em>orders of magnitude</em>, and a badly chosen problem is worth ~zero
+          however flawlessly you ship it. A multiplier near zero dominates the product. So selection
+          doesn't just matter more than execution — it can swamp it entirely. "Taste" is precisely
+          a learned classifier that scores candidate problems on importance × ripeness ×
+          tractability, before you've spent the expensive execution budget.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Explicitly <strong>budget time for the outer loop</strong> — it is real work, not
+          procrastination before the real work. Keep a running, graded problem list: candidate
+          problems with a rough score for importance and ripeness, revised as you learn. Never let
+          "what to work on next" be a default, an inheritance, or an accident. The person who curates
+          that list deliberately has already beaten the person who just grabs the nearest task.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 2. ATTACK -->
+  <section class="wrap">
+    <article class="module anchor-h" id="attack">
+      <div class="module__tag"><b>Primitive 02</b> · the angle of attack</div>
+      <h3>Importance needs an attack</h3>
+
+      <p>
+        Here's the trap inside the outer loop: importance feels like the whole game, so people
+        gravitate to the biggest, most consequential problems and stall there. Karpathy reaches for
+        Hamming to puncture this. A problem's consequence is not what makes it <em>workable</em>.
+        The real filter is whether you have a concrete way in.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>It's not the consequence that makes a problem important, it is that you have a reasonable
+        attack.</p>
+        <cite>Hamming, quoted in <a href="http://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <p>
+        An importance-only filter produces daydreaming — a list of grand problems you admire and
+        never touch. Aging. AGI. Fusion. Everyone can name them; naming them is worthless. What
+        converts a wish into work is an <strong>attack</strong>: a specific, runnable first
+        experiment, an angle nobody else is pressing, a reason to believe <em>you</em> can move it
+        this week.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          An attack is the bridge from a wish to a plan. Importance tells you the prize is big;
+          it says nothing about whether the door is open. A concrete first experiment is the door —
+          it gives you something to <em>run</em>, which means something that returns information,
+          which means a gradient to descend. Without it, importance is unactionable and you're
+          stuck admiring the summit. Filtering on attack rather than consequence is exactly what
+          separates researchers who ship from those who only collect impressive-sounding problems.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          Go down your problem list. For each big one, write the <strong>single concrete first
+          experiment</strong> — the one thing you'd actually run on Monday. If you can write it,
+          the problem is live for you. If you can't, <em>park it</em>: it isn't ripe for you yet,
+          and no amount of staring at its importance will make it so. Re-attack it later when you've
+          learned a tool or seen a result that opens the door.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 3. AMBITION -->
+  <section class="wrap">
+    <article class="module anchor-h" id="ambition">
+      <div class="module__tag"><b>Primitive 03</b> · cheap ambition</div>
+      <h3>Ambition is nearly free</h3>
+
+      <p>
+        Once you have an attack, a second bias kicks in and quietly caps everyone's aim. People
+        assume difficulty tracks importance — that a problem ten times as important must be ten
+        times as hard, so the ambitious version isn't worth it. Karpathy puts a number on the
+        feeling, and the feeling collapses.
+      </p>
+
+      <div class="quote">
+        <p>A 10x more important problem intuitively feels 10x harder (or 10x less likely) to
+        achieve. This is a fallacy - in my experience a 10x more important problem is at most 2-3x
+        harder to achieve.</p>
+        <cite><a href="http://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <div class="stat">
+        <div><div class="big">10×</div><div class="lbl">more important — what it feels like it should cost</div></div>
+        <div><div class="big">2–3×</div><div class="lbl">harder — what it actually costs, in his experience</div></div>
+        <div><div class="big">~3–5×</div><div class="lbl">net return-on-effort you leave on the table by under-aiming</div></div>
+      </div>
+
+      <p>
+        Sit with the arithmetic. If importance scales 10× while difficulty scales only 2–3×, the
+        ambitious framing isn't a noble gamble — it's the <strong>higher-return choice on pure
+        ROI</strong>. The timid version is the irrational one. People systematically under-aim not
+        because they ran the numbers, but because they never ran them.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Importance and difficulty ride different curves. Importance can grow exponentially — a
+          problem can matter to a thousand or a billion people — while the marginal effort of aiming
+          higher is typically <em>sublinear</em>: the hard infrastructure (the dataset, the harness,
+          the insight) is mostly shared between the modest and the ambitious version, so reaching
+          for the bigger target reuses most of the same work. Given that you already have an attack,
+          the ambitious framing dominates. This is just the
+          <a href="mental-os.html#quantify">quantify-to-debug-intuition</a> primitive applied to
+          your own aim: a one-figure estimate overrides a miscalibrated gut.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Make the ambitious version your <strong>default</strong>, not your stretch goal. For any
+          problem you're holding, ask the pair: <em>"what's the 10× version of this — and do I have
+          an attack on it?"</em> If both answers exist, take the 10× version. You almost never pay
+          10× for it, and you frequently pay barely more than you would have for the small one.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 4. GAPS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="gaps">
+      <div class="module__tag"><b>Primitive 04</b> · build the missing artifact</div>
+      <h3>Hunt the leaky abstraction; build what you wish existed</h3>
+
+      <p>
+        A huge fraction of his most-loved work exists for one reason: the available explanation or
+        implementation was <em>bad</em>. Too sprawling, too hand-wavy, too magical. His own
+        confusion and irritation became the problem-detector — and the response was always the
+        same: build the artifact he wished had existed. <code>micrograd</code> and
+        <code>minGPT</code> because the reference implementations were bloated; the Zero to Hero
+        course and Eureka Labs because the teaching wasn't built from the bottom up. He doesn't just
+        complain about the gap. He fills it.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>minGPT tries to be small, clean, interpretable and educational, as most of the currently
+        available GPT model implementations can a bit sprawling.</p>
+        <cite><a href="https://github.com/karpathy/minGPT" target="_blank" rel="noopener">minGPT README</a></cite>
+      </div>
+
+      <p>
+        The tell is the word <em>sprawling</em>. He read the existing code, felt it resist
+        understanding, and treated that resistance as a signal rather than a personal failing. The
+        gap between "the explanations that exist" and "the explanation a capable person could
+        actually follow" <strong>is a problem with a built-in audience</strong>.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Your own confusion is a calibrated sensor. If a standard explanation feels hand-wavy to a
+          genuinely capable person, the most likely cause isn't that you're slow — it's that the
+          explanation is actually <em>wrong or incomplete</em>, and everyone else is quietly
+          confused too and pretending otherwise. That means the gap comes with guaranteed demand:
+          the audience already exists, silently stuck. Building the missing explainer or clean tool
+          does double duty — it forces your <em>own</em> understanding through
+          <a href="mental-os.html#compression">compression</a> (you can't write the clean version
+          until you've found the essence), and it hands the result to everyone who was stuck behind
+          the same wall.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Keep a <strong>"this is hand-wavy / this tool is bloated" log</strong> while you learn.
+          Every time an explanation papers over a step, or a library makes a simple idea feel
+          complicated, write it down — that entry is a problem with pre-validated demand. The
+          friction you feel is the market telling you what's missing. Then build the clean version,
+          and you'll understand it better than anyone who never felt the friction.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 5. WONDER -->
+  <section class="wrap">
+    <article class="module anchor-h" id="wonder">
+      <div class="module__tag"><b>Primitive 05</b> · follow surprise</div>
+      <h3>Follow surprise — wonder is a research instrument</h3>
+
+      <p>
+        Ask how he picks what to <em>investigate</em>, and the honest answer is: he follows genuine
+        delight. Not prestige, not what's fashionable — the live "how is that even possible?"
+        feeling. His most famous essay, "The Unreasonable Effectiveness of Recurrent Neural
+        Networks," is an entire piece built around refusing to let go of a surprise.
+      </p>
+
+      <div class="quote">
+        <p>There's something magical about Recurrent Neural Networks (RNNs). I still remember when I
+        trained my first recurrent network for Image Captioning.</p>
+        <cite><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/" target="_blank" rel="noopener">"The Unreasonable Effectiveness of Recurrent Neural Networks," 2015</a></cite>
+      </div>
+
+      <p>
+        Notice what he's tracking: the gap between how little he put in and how much came out. That
+        gap — the place where a simple model outruns what any reasonable person expected — is the
+        scent he follows.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>Sometimes the ratio of how simple your model is to the quality of the results you get out
+        of it blows past your expectations</p>
+        <cite><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/" target="_blank" rel="noopener">"The Unreasonable Effectiveness of Recurrent Neural Networks," 2015</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Surprise is a <em>measured prediction error</em>. To be surprised, your brain had to make
+          a prediction and have reality violate it — which means surprise marks, with precision, the
+          exact spots where the world contains structure your current model doesn't. That's the
+          definition of high-information territory. Delight is the same signal with a positive sign:
+          a reliable detector that you've stumbled onto something richer than expected. Following it
+          beats following status, because status is <em>crowded</em> (everyone chases the same
+          prestigious problems) and <em>lagging</em> (it tracks what was important last cycle).
+          Your surprise is private, current, and points at unmined ground.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          Keep a <strong>"huh, that's weird" log</strong> for one week. Anything that genuinely
+          surprises or delights you goes in — a result, a behavior, a number that's off, a tool that
+          works better than it should. At week's end, chase the top entry. It's a problem your own
+          brain has already flagged as information-rich, before any committee or trend could tell
+          you whether it was allowed to be interesting.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 6. FERTILE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="fertile">
+      <div class="module__tag"><b>Primitive 06</b> · option value</div>
+      <h3>Think several steps ahead; pick fertile problems</h3>
+
+      <p>
+        The last filter is about time. A problem's value is not just the result sitting at its
+        finish line — it's the whole <em>tree</em> of follow-on work, collaborations, and reputation
+        that solving it unlocks. Karpathy chooses with the later moves already in view.
+      </p>
+
+      <div class="quote">
+        <p>you should always be thinking several steps ahead when choosing a problem.</p>
+        <cite><a href="http://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <p>
+        Two problems can look equally impressive on paper and have wildly different value. One is a
+        dead end — solved, admired, and then nothing. The other is <strong>fertile</strong>: solving
+        it spawns five new good problems, opens a line of work, and makes you "the person who did X."
+        This is why he openly disdains incremental "+2% on a benchmark by bolting on more complexity"
+        work — it closes a line instead of opening one, and buys no option value.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          This is <em>option value</em>, the same logic that prices a financial option above its
+          intrinsic worth. A fertile problem is worth more than its direct result because it grants
+          you cheap access to a cluster of follow-on problems you're now uniquely positioned to
+          attack — and being known as "the person who did X" lowers the cost of every future move in
+          that direction. Those payoffs <em>compound</em>. A one-shot result with no follow-on is a
+          dead end even if it's individually dazzling, because the tree above it is empty. You're not
+          buying the answer; you're buying the branch.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Prefer problems that <strong>open a line of work, not close one</strong>. Before
+          committing, ask two forward questions: <em>"if I solve this, what five problems does it
+          unlock?"</em> and <em>"what would I become known for?"</em> If the honest answers are
+          "none" and "nothing in particular," it's a dead end — pass on it, however clever it looks.
+          Optimize for the branch, not the leaf.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== 7. TASTE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="taste">
+      <div class="module__tag"><b>Primitive 07</b> · taste is learnable</div>
+      <h3>Taste is apprenticed, not innate</h3>
+
+      <p>
+        Everything above can read as intimidating — as if "taste" were a gift you either have or
+        don't. Here's the encouraging part, and Karpathy is explicit about it: taste for problems is
+        <em>learned</em>, by apprenticeship, from people who already have it.
+      </p>
+
+      <div class="quote quote--violet">
+        <p>Your adviser is likely to be a master of the outer loop and will have a highly developed
+        sense of taste for problems. During your PhD you'll get to acquire this sense yourself.</p>
+        <cite><a href="http://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">"A Survival Guide to a PhD," 2016</a></cite>
+      </div>
+
+      <p>
+        The mechanism of that acquisition is the same one that runs underneath the whole outer loop:
+        taste is a <strong>classifier you train on labeled examples</strong>. The adviser is a
+        labeling machine — they react to a hundred half-formed ideas with excitement or an eye-roll,
+        and your job is to reverse-engineer the criteria hiding behind those labels.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          A classifier needs labeled data; taste is no different. You watch an expert react —
+          <em>excitement vs. eye-roll</em> — to many candidate ideas, and each reaction is a label.
+          Enough labeled examples and you can recover the decision boundary: <em>why</em> this idea
+          lit them up and that one didn't. You don't need an adviser to get the data, either. Taste
+          leaves public traces — what people with great taste choose to work on, praise, and dismiss
+          is observable. Use those as labels and the same training works at a distance.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Pick <strong>2–3 people with demonstrably great taste</strong> in your field. For every
+          idea they publicly praise or dismiss, write down the <em>implicit criterion</em> — the
+          rule that would explain their reaction. After ~50 data points you'll have a usable model of
+          their taste, and a sharper version of your own. One rule, though: compare your output only
+          to <strong>your past self</strong>, never to them. They're your training labels, not your
+          benchmark — measuring against the teacher just teaches you to quit.
+        </p>
+      </div>
+
+      <div class="callout callout--drill">
+        <span class="callout__label">⚑ drill</span>
+        <p style="margin:0">
+          This week, collect ten labels. Find ten things your chosen experts recently praised or
+          dismissed, and for each, write the one-sentence criterion behind it. Look for the criteria
+          that repeat across all three people — those recurring rules are the load-bearing parts of
+          taste in your field, and the fastest of them to install in yourself.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ====================================================== CLOSING -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-num">closing</span>
+      <h2>Selection feeds the loop</h2>
+    </div>
+    <div class="measure">
+      <p>
+        These seven aren't a checklist you run once. They feed the
+        <a href="mental-os.html">Mental OS loop</a> at its very first step — the
+        <em>notice</em> that kicks everything off. Surprise flags an information-rich problem;
+        the attack filter checks whether you can actually run at it; ambition picks the biggest
+        version you have an angle on; fertility checks whether solving it opens a branch worth
+        having. Selection is what aims the loop. Without it, you run a flawless generate-and-test
+        cycle on a problem that was never worth the cycles.
+      </p>
+      <p>
+        And good taste in problems quietly raises the bar for everything downstream. The next room
+        is what happens once a worthy problem is chosen and the real work begins — how he
+        <a href="debugging-and-craft.html">debugs and builds</a>, where the discipline shifts from
+        choosing the right problem to refusing to fool yourself about whether you've actually solved
+        it.
+      </p>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="how-he-learns.html"><span class="k">← prev</span><span class="t">How He Learns</span></a>
+      <a class="next" href="debugging-and-craft.html"><span class="k">next →</span><span class="t">How He Debugs &amp; Builds</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

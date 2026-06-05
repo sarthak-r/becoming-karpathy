@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Primary Sources &amp; Quote Vault — Becoming Karpathy</title>
+<meta name="description" content="Every blog, talk, repo, interview, and line quoted in this guide — organized and linked. Read Karpathy directly. Includes a misattribution watch." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html" aria-current="page">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">Go to the primaries · don't take our word</p>
+    <h1>Primary Sources <em>&amp; Quote Vault</em></h1>
+    <p class="lede">
+      This whole guide is a lossy compression of the man. Here's the original. Every line we quote
+      is below and linked to its source — and where the internet routinely misattributes a quote to
+      him, we flag it. <strong>The fastest way to think like him is to read him.</strong>
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>Contents</h4>
+      <ol>
+        <li><a href="#essays">Essays &amp; blog posts</a></li>
+        <li><a href="#talks">Talks &amp; lectures</a></li>
+        <li><a href="#interviews">Long-form interviews</a></li>
+        <li><a href="#code">Build-from-scratch code</a></li>
+        <li><a href="#hubs">Hubs &amp; ventures</a></li>
+        <li><a href="#vault">The quote vault</a></li>
+        <li><a href="#watch">Misattribution watch</a></li>
+      </ol>
+    </nav>
+    <div class="measure">
+      <p>
+        A reading order, if you want one: start with <strong>"A Recipe for Training Neural
+        Networks"</strong> (his method as a discipline), then <strong>"Software 2.0"</strong> and
+        the <strong>Software 3.0 talk</strong> (his worldview forming), then the
+        <strong>Dwarkesh interview</strong> (the current synthesis), and reimplement
+        <strong>micrograd</strong> alongside the <strong>Zero to Hero</strong> course. Don't just
+        read them — <a href="how-he-learns.html">run his loop</a> on them.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== ESSAYS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="essays">
+      <div class="module__tag"><b>Source set 01</b> · essays &amp; blog posts</div>
+      <h3>Essays &amp; blog posts</h3>
+
+      <dl class="defs">
+        <div class="def">
+          <dt><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">A Recipe for Training Neural Networks ↗</a></dt>
+          <dd><span class="chip chip--amber">2019</span> The empirical method as a discipline. "Become one with the data," neural nets fail silently, be paranoid. The backbone of <a href="debugging-and-craft.html">Debug &amp; Build</a>.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.medium.com/software-2-0-a64152b37c35" target="_blank" rel="noopener">Software 2.0 ↗</a></dt>
+          <dd><span class="chip">2017</span> Weights as code, datasets as source. The reframing that zooms a technique up into a worldview.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/" target="_blank" rel="noopener">The Unreasonable Effectiveness of Recurrent Neural Networks ↗</a></dt>
+          <dd><span class="chip">2015</span> Wonder as a research instrument. "How is that even possible?" — the simplicity-to-payoff aesthetic in its first big outing.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b" target="_blank" rel="noopener">Yes you should understand backprop ↗</a></dt>
+          <dd><span class="chip">2016</span> The leaky-abstraction thesis in one essay. Why you must know the layer below.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.github.io/2016/09/07/phd/" target="_blank" rel="noopener">A Survival Guide to a PhD ↗</a></dt>
+          <dd><span class="chip">2016</span> The outer loop, taste, "ambition is nearly free." The backbone of <a href="problem-finding.html">Finding Problems</a>.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.github.io/2022/03/14/lecun1989/" target="_blank" rel="noopener">Deep Neural Nets: 33 Years Ago and 33 Years From Now ↗</a></dt>
+          <dd><span class="chip">2022</span> Reproduce-to-understand, and separating the invariant (the method) from the contingent (scale).</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.bearblog.dev/animals-vs-ghosts/" target="_blank" rel="noopener">Animals vs Ghosts ↗</a></dt>
+          <dd><span class="chip chip--cyan">2025</span> "We're summoning ghosts, not building animals." Disanalysis as a thesis; "pretraining is our crappy evolution."</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.bearblog.dev/year-in-review-2025/" target="_blank" rel="noopener">Year in Review 2025 ↗</a></dt>
+          <dd><span class="chip chip--cyan">2025</span> "Genius polymath and a confused grade schooler" — jagged intelligence and the security frame, restated.</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== TALKS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="talks">
+      <div class="module__tag"><b>Source set 02</b> · talks &amp; lectures</div>
+      <h3>Talks &amp; lectures</h3>
+
+      <dl class="defs">
+        <div class="def">
+          <dt><a href="https://www.ycombinator.com/library/MW-andrej-karpathy-software-is-changing-again" target="_blank" rel="noopener">Software Is Changing (Again) ↗</a></dt>
+          <dd><span class="chip chip--amber">YC · 2025</span> Software 1.0/2.0/3.0, the autonomy slider, Iron Man suits, "decade of agents." His current product worldview.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">[1hr Talk] Intro to Large Language Models ↗</a></dt>
+          <dd><span class="chip">2023</span> The LLM OS analogy, the "lossy zip file of the internet," LLM psychology. The single best on-ramp.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero ↗</a></dt>
+          <dd><span class="chip chip--amber">course</span> The from-scratch curriculum: backprop → makemore → "Let's build GPT" → the GPT tokenizer. Watch <em>and reimplement</em>.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://www.youtube.com/@AndrejKarpathy/videos" target="_blank" rel="noopener">YouTube channel (all lectures) ↗</a></dt>
+          <dd><span class="chip">video</span> Including "Let's reproduce GPT-2," "Deep Dive into LLMs like ChatGPT," and "How I use LLMs." The motherlode.</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== INTERVIEWS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="interviews">
+      <div class="module__tag"><b>Source set 03</b> · long-form interviews</div>
+      <h3>Long-form interviews</h3>
+
+      <dl class="defs">
+        <div class="def">
+          <dt><a href="https://www.dwarkesh.com/p/andrej-karpathy" target="_blank" rel="noopener">Dwarkesh Patel — "AGI is still a decade away" ↗</a></dt>
+          <dd><span class="chip chip--amber">2025</span> The most complete recent statement: ghosts vs animals, the march of nines, "sucking supervision through a straw," why he's 5–10× more conservative than the labs. <strong>Start here for the current model of his mind.</strong></dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://lexfridman.com/andrej-karpathy/" target="_blank" rel="noopener">Lex Fridman Podcast #333 ↗</a></dt>
+          <dd><span class="chip">2022</span> "10,000 hours of deliberate effort," "the focus should be more on how much you do." His learning philosophy, said aloud.</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== CODE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="code">
+      <div class="module__tag"><b>Source set 04</b> · build-from-scratch code</div>
+      <h3>Build-from-scratch code</h3>
+      <p class="dim measure">The ladder of removing magic — each repo strips away one more abstraction. Don't read them; clone and rebuild them.</p>
+
+      <dl class="defs">
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">micrograd ↗</a></dt>
+          <dd><span class="chip chip--cyan">~100 lines</span> Scalar autograd + a tiny neural-net lib. Backprop, demystified. The atom under PyTorch.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/makemore" target="_blank" rel="noopener">makemore ↗</a></dt>
+          <dd><span class="chip">one file</span> Climbs from a bigram table → MLP → RNN → Transformer. The language model, demystified.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/minGPT" target="_blank" rel="noopener">minGPT ↗</a></dt>
+          <dd><span class="chip">~300 lines</span> "GPT is not a complicated model." Built for clarity.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">nanoGPT ↗</a></dt>
+          <dd><span class="chip">~300+300</span> The one that actually trains real GPTs. "Prioritizes teeth over education."</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">llm.c ↗</a></dt>
+          <dd><span class="chip">~1,000 lines C</span> LLM training in raw C/CUDA, no framework. The framework itself, demystified.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat ↗</a></dt>
+          <dd><span class="chip chip--amber">2025</span> "The best ChatGPT that $100 can buy." Full-stack ChatGPT clone, end to end, legible.</dd>
+        </div>
+        <div class="def">
+          <dt><a href="https://github.com/karpathy/LLM101n" target="_blank" rel="noopener">LLM101n ↗</a></dt>
+          <dd><span class="chip">course</span> Eureka Labs' flagship: build your own LLM. Epigraph: "What I cannot create, I do not understand."</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== HUBS -->
+  <section class="wrap">
+    <article class="module anchor-h" id="hubs">
+      <div class="module__tag"><b>Source set 05</b> · hubs &amp; ventures</div>
+      <h3>Hubs &amp; ventures</h3>
+      <div class="grid grid--2">
+        <a class="card" href="https://karpathy.ai/" target="_blank" rel="noopener">
+          <span class="card__kicker">home base</span>
+          <h3>karpathy.ai</h3>
+          <p>His personal site — bio, talks, the Zero to Hero index, and the curated tweets page.</p>
+          <span class="go">Visit</span>
+        </a>
+        <a class="card" href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">
+          <span class="card__kicker">his own favorites</span>
+          <h3>Curated tweets</h3>
+          <p>The one-liners he chose to preserve — "sort by loss," "notifications," "co-op against nature." A goldmine.</p>
+          <span class="go">Visit</span>
+        </a>
+        <a class="card" href="https://karpathy.github.io/" target="_blank" rel="noopener">
+          <span class="card__kicker">the long-form</span>
+          <h3>The blog</h3>
+          <p>Where the essays live, from RNNs (2015) through the LeCun-1989 reproduction (2022).</p>
+          <span class="go">Visit</span>
+        </a>
+        <a class="card" href="https://eurekalabs.ai/" target="_blank" rel="noopener">
+          <span class="card__kicker">current mission</span>
+          <h3>Eureka Labs</h3>
+          <p>His AI-native education company. "Teacher + AI." The thesis that anyone can learn anything.</p>
+          <span class="go">Visit</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== VAULT -->
+  <section class="wrap">
+    <article class="module anchor-h" id="vault">
+      <div class="module__tag"><b>Source set 06</b> · the quote vault</div>
+      <h3>The quote vault</h3>
+      <p class="dim measure">Signature lines, verbatim and attributed. Each is a compressed mental model — read it, then unpack it.</p>
+
+      <div class="quote">
+        <p>The hottest new programming language is English.</p>
+        <cite><a href="https://x.com/karpathy/status/1617979122625712128" target="_blank" rel="noopener">Karpathy on X, 2023</a></cite>
+      </div>
+      <div class="quote quote--cyan">
+        <p>There's a new kind of coding I call "vibe coding," where you fully give in to the vibes,
+        embrace exponentials, and forget that the code even exists. … It's not too bad for throwaway
+        weekend projects.</p>
+        <cite><a href="https://x.com/karpathy/status/1886192184808149383" target="_blank" rel="noopener">Karpathy on X, 2025 — note the scope caveat people drop</a></cite>
+      </div>
+      <div class="quote quote--violet">
+        <p>When you sort your dataset descending by loss you are guaranteed to find something
+        unexpected, strange and helpful.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+      <div class="quote">
+        <p>All of these favor thinking about current capability LLMs as tools, a bit more like text
+        calculators.</p>
+        <cite><a href="https://x.com/karpathy/status/1882518317585650064" target="_blank" rel="noopener">Karpathy on X, 2025</a></cite>
+      </div>
+      <div class="quote quote--cyan">
+        <p>I don't think a regular person appreciates how insane it is that computers work.</p>
+        <cite><a href="https://x.com/karpathy/status/1504975036037406722" target="_blank" rel="noopener">Karpathy on X, 2022</a></cite>
+      </div>
+      <div class="quote quote--violet">
+        <p>How to become expert at thing: 1 … learning "on demand" … 2 teach/summarize everything you
+        learn in your own words 3 only compare yourself to younger you, never to others.</p>
+        <cite><a href="https://x.com/karpathy/status/1325154823856033793" target="_blank" rel="noopener">Karpathy on X, 2020</a></cite>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== WATCH -->
+  <section class="wrap">
+    <article class="module anchor-h" id="watch">
+      <div class="module__tag"><b>Source set 07</b> · misattribution watch</div>
+      <h3>Misattribution watch</h3>
+      <p class="measure">
+        Part of thinking clearly is sourcing honestly. Three lines that float around attached to his
+        name, handled accurately:
+      </p>
+
+      <div class="callout callout--warn">
+        <span class="callout__label">⚠ not actually his</span>
+        <p style="margin:0 0 12px">
+          <strong>"It's not your fault, but it is your responsibility."</strong> Widely captioned as
+          Karpathy. We found no primary source of him saying it; the phrasing traces to Terry
+          Pratchett / Stoic circulation. <em>Don't attribute it to him.</em>
+        </p>
+      </div>
+
+      <div class="callout callout--note">
+        <span class="callout__label">◆ amplified, not coined</span>
+        <p style="margin:0 0 12px">
+          <strong>"You can outsource your thinking but you can't outsource your understanding."</strong>
+          Karpathy has cited this a lot recently and made it stick — but it originates with Brian
+          Halligan. Credit him; credit Karpathy for the amplification.
+        </p>
+        <p style="margin:0">
+          <strong>The "honeymoon phase of a new project."</strong> A genuine, recurring Karpathy
+          sentiment — but we couldn't lock an exact verbatim tweet, so treat it as a paraphrase of
+          his theme, not a quotation.
+        </p>
+      </div>
+
+      <div class="measure">
+        <p>
+          Everything else quoted across this guide is verbatim from the linked sources above. Spot an
+          error or a better source? That's the loop working — this is a living document.
+        </p>
+      </div>
+    </article>
+
+    <nav class="pager">
+      <a class="prev" href="ai-worldview.html"><span class="k">← back</span><span class="t">His Mental Models of AI</span></a>
+      <a class="next" href="index.html"><span class="k">home →</span><span class="t">Start the loop again</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

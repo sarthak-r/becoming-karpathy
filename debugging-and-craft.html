@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How He Debugs &amp; Builds — Becoming Karpathy</title>
+<meta name="description" content="The technical case study: Andrej Karpathy's empirical engineering method, anchored on 'A Recipe for Training Neural Networks' — paranoia about silent failure, becoming one with the data, trustworthy baselines, overfit-one-batch, gradients as a debugger, experimental throughput, and the build-from-scratch ladder." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html"><span class="dot"></span>becoming_<b>karpathy</b></a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="mental-os.html">Mental OS</a>
+      <a href="how-he-learns.html">Learn</a>
+      <a href="problem-finding.html">Find Problems</a>
+      <a href="debugging-and-craft.html" aria-current="page">Debug &amp; Build</a>
+      <a href="ai-worldview.html">AI Worldview</a>
+      <a href="sources.html">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero wrap">
+    <p class="eyebrow">The method in action · the recipe</p>
+    <h1>How He Debugs <em>&amp; Builds</em></h1>
+    <p class="lede">
+      The Mental OS, run on metal. Take the abstract primitives — empiricism, leaky
+      abstractions, compression — and watch them harden into a literal, ordered
+      <strong>engineering protocol</strong> for the one domain where being wrong is invisible:
+      training neural networks. This is the technical case study of his thinking.
+    </p>
+  </header>
+
+  <section class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <h4>The protocol</h4>
+      <ol>
+        <li><a href="#silent">Neural nets fail silently, so be paranoid</a></li>
+        <li><a href="#data">Become one with the data</a></li>
+        <li><a href="#skeleton">Build a trustworthy skeleton + dumb baselines</a></li>
+        <li><a href="#overfit">Overfit a single batch</a></li>
+        <li><a href="#backward">Use the backward pass as a debugger</a></li>
+        <li><a href="#throughput">Progress ∝ experimental throughput; sort by loss</a></li>
+        <li><a href="#ladder">Compress to the core: the build-from-scratch ladder</a></li>
+      </ol>
+    </nav>
+
+    <div class="measure">
+      <p>
+        In 2019 Karpathy published <a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks"</a> —
+        not a paper, not a result, but a <em>procedure</em>: the actual step-by-step way he gets a
+        model working, written down. It reads less like deep-learning advice and more like a
+        seasoned engineer's discipline for a domain that lies to you. The recipe is the spine of
+        this page. Around it sits the rest of his craft — the relentless empiricism of his curated
+        tweets, and the build-from-scratch pedagogy of <code>micrograd</code>,
+        <code>makemore</code>, <code>nanoGPT</code>, and <code>llm.c</code> — because they are the
+        same discipline pointed two ways: at a model that won't train, and at a learner who doesn't
+        yet understand. What follows is that discipline, in order.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 1. SILENT FAILURE -->
+  <section class="wrap">
+    <article class="module anchor-h" id="silent">
+      <div class="module__tag"><b>Step 01</b> · the premise</div>
+      <h3>Neural nets fail silently, so be paranoid</h3>
+
+      <p>
+        Start with the fact that makes everything else necessary. When you misconfigure ordinary
+        software, it usually breaks loudly — an exception, a stack trace, a red test. When you
+        misconfigure a neural net, it usually <em>keeps training</em>. The loss still goes down.
+        The curve still looks plausible. You just end up a few points worse than you should have
+        been, and nothing on screen tells you why — or that anything is wrong at all.
+      </p>
+
+      <div class="quote">
+        <p>… the possible error surface is large, logical (as opposed to syntactic), and very
+        tricky to unit test.</p>
+        <cite><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks," 2019</a></cite>
+      </div>
+
+      <p>
+        That single property — silent, logical failure — is why the casual approach is not just
+        slower but actively self-defeating. There is no compiler standing between you and the bug.
+        The system will cheerfully absorb a transposed tensor, a label off by one, a learning rate
+        three orders of magnitude wrong, and hand you back a number that looks fine.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>… a "fast and furious" approach to training neural networks does not work and only leads
+        to suffering.</p>
+        <cite><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks," 2019</a></cite>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 800 250" role="img" aria-label="Two failure modes compared: ordinary software fails loudly with an exception; a neural net fails silently and keeps running.">
+          <text x="24" y="32" class="svg-dim">two kinds of bug — only one announces itself</text>
+
+          <!-- ordinary software lane -->
+          <rect class="svg-box" x="24" y="54" width="350" height="160" rx="10"/>
+          <text class="svg-cyan" x="44" y="84" font-family="JetBrains Mono" font-size="13">ordinary software</text>
+          <text class="svg-label" x="44" y="112">bug introduced</text>
+          <line x1="44" y1="124" x2="150" y2="124" class="svg-stroke-cyan" stroke-width="2"/>
+          <polygon points="158,124 148,119 148,129" class="svg-cyan"/>
+          <text class="svg-amber" x="170" y="128" font-family="JetBrains Mono" font-size="13">✕ Exception</text>
+          <text class="svg-dim" x="44" y="160">syntactic · the runtime</text>
+          <text class="svg-dim" x="44" y="178">catches it for you</text>
+          <text class="svg-dim" x="44" y="200" font-size="11">you find out in seconds</text>
+
+          <!-- neural net lane -->
+          <rect class="svg-box" x="426" y="54" width="350" height="160" rx="10"/>
+          <text class="svg-amber" x="446" y="84" font-family="JetBrains Mono" font-size="13">neural net</text>
+          <text class="svg-label" x="446" y="112">bug introduced</text>
+          <line x1="446" y1="124" x2="700" y2="124" class="svg-stroke-amber" stroke-width="2" stroke-dasharray="5 5"/>
+          <polygon points="708,124 698,119 698,129" class="svg-amber"/>
+          <text class="svg-label" x="446" y="160">…still trains. loss drops.</text>
+          <text class="svg-dim" x="446" y="178">logical · just quietly worse</text>
+          <text class="svg-amber" x="446" y="200" font-size="11">you may never find out</text>
+        </svg>
+        <figcaption>The compiler is a free alarm system. Take it away and you must build the alarms yourself — that is what the recipe is.</figcaption>
+      </figure>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Ordinary bugs are <em>syntactic</em>: they violate a rule the runtime checks, so the
+          program halts and points at the line. ML bugs are <em>logical</em>: the program is
+          perfectly valid and produces a plausible-but-wrong answer, so nothing halts. Loud failure
+          is a luxury good — in this domain it does not come for free, you have to
+          <strong>manufacture it</strong> through instrumentation. That reframes "paranoia." It is
+          not a temperament here; it is the only rational stance toward a system that will never
+          volunteer its own mistakes. You assume there is a bug, because the base rate says there
+          is, and because nothing else will tell you.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Treat your own code as <strong>guilty until a specific experiment proves a specific
+          claim</strong>. "It ran without error" is close to zero evidence. Never accept silence as
+          success — design the test that would make a wrong assumption fail loudly, then run it.
+          Every remaining step on this page is one such manufactured alarm.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 2. DATA -->
+  <section class="wrap">
+    <article class="module anchor-h" id="data">
+      <div class="module__tag"><b>Step 02</b> · become one with the data</div>
+      <h3>Become one with the data</h3>
+
+      <p>
+        Given a fresh problem, the obvious first move is to write model code. The recipe forbids it.
+        Step one is to <em>not</em> build anything — and instead spend hours with your own eyes on
+        the raw examples.
+      </p>
+
+      <div class="quote">
+        <p>The first step to training a neural net is to not touch any neural net code at all and
+        instead begin by thoroughly inspecting your data.</p>
+        <cite><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks," 2019</a></cite>
+      </div>
+
+      <div class="quote quote--violet">
+        <p>I like to spend copious amount of time (measured in units of hours) scanning through
+        thousands of examples, understanding their distribution and looking for patterns.</p>
+        <cite><a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener">"A Recipe for Training Neural Networks," 2019</a></cite>
+      </div>
+
+      <p>
+        Hours. Thousands of examples. By hand. This is the single most counterintuitive instruction
+        in the recipe for an impatient engineer, and it is first on purpose.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          A model can only ever capture the structure that is actually latent in the data — it is a
+          mirror, not a source. So the ceiling on the model is set before any model exists, by the
+          data itself. And the things that lower that ceiling — corrupt labels, near-duplicates,
+          class imbalance, a feature that leaks the answer — are <em>invisible in aggregate
+          metrics</em> and <em>obvious to an eye scanning raw examples</em>. There is no summary
+          statistic for "these two classes are mislabeled into each other"; there is just the
+          moment you see it on row 4,000. Reading the data also does something the metrics can't:
+          it builds the <strong>prior</strong> you will use later to judge whether the model's
+          behavior is even sane. You can't tell if a prediction is surprising until you know what
+          the data looks like. (This is <a href="mental-os.html#data">primitive 03</a> in its native
+          habitat.)
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Before modeling anything, scan hundreds to thousands of raw units <strong>by hand</strong>.
+          Build a tiny tool to view, search, and filter them — searching and sorting your own data
+          surfaces structure faster than staring. Note every anomaly: duplicates, corrupt samples,
+          imbalances, the example you can't classify yourself. Each one is a future "silent" bug you
+          caught before it could hide inside a plausible loss curve.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 3. SKELETON -->
+  <section class="wrap">
+    <article class="module anchor-h" id="skeleton">
+      <div class="module__tag"><b>Step 03</b> · the trustworthy skeleton</div>
+      <h3>Build a trustworthy skeleton + dumb baselines</h3>
+
+      <p>
+        Now you may write code — but not the model you actually want. You stand up the
+        <em>entire</em> training and evaluation pipeline end-to-end with a tiny, almost trivial
+        model, wired to a set of known reference points, before you add a single unit of complexity.
+        The point is not the model; the point is the rig around it. You are building a measuring
+        instrument before you measure.
+      </p>
+
+      <div class="ladder">
+        <div class="rung">
+          <span class="step">fix the seed</span>
+          <div>
+            <b>Pin all randomness</b>
+            <p>Set a fixed random seed so two runs are byte-for-byte comparable. Now any difference you see later is caused by the change you made — not by the dice.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">loss @ init</span>
+          <div>
+            <b>Verify the loss at initialization</b>
+            <p>At step 0, before any learning, the loss should equal its theoretical value — e.g. <code>-ln(1/n_classes)</code> for a balanced softmax. If it doesn't, the loss function or the data is already wrong, and nothing downstream can be trusted.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">init bias</span>
+          <div>
+            <b>Initialize the final-layer bias well</b>
+            <p>Set the output bias to reflect the base rates (e.g. the log-odds of the class frequencies). The net shouldn't have to spend its first hundred steps just discovering that one class is rare.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">baselines</span>
+          <div>
+            <b>Establish an input-independent baseline + a human baseline</b>
+            <p>Train a model that ignores the input (predicts only from label statistics) — your real model must beat it, or it has learned nothing. And measure how well <em>you</em> do on the task by hand, to know what "good" even means.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          Every one of these is a <strong>known-correct reference point</strong>, and reference
+          points are what convert a future surprise into a usable signal. If <code>loss@init</code>
+          is exactly <code>-ln(1/n)</code>, you have just certified that the data is shaped right,
+          the loss is wired right, and the softmax is sane — three whole categories of bug,
+          eliminated before training. So when something deviates a hundred steps later, the list of
+          suspects is short, because you already vouched for everything else. Without these anchors,
+          a strange result has a thousand possible causes and you debug by flailing. With them, the
+          surprise is <em>attributable</em> — and attribution is the whole game in a silent-failure
+          domain.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Never start from a complex model. Start from the <strong>simplest thing that runs
+          end-to-end</strong> with a verified loss-at-init and a baseline it must beat — then change
+          <strong>one thing at a time</strong>. The instrument comes before the measurement; the
+          skeleton comes before the muscle. Each addition is a controlled experiment against a rig
+          you already trust.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 4. OVERFIT -->
+  <section class="wrap">
+    <article class="module anchor-h" id="overfit">
+      <div class="module__tag"><b>Step 04</b> · the falsification gate</div>
+      <h3>Overfit a single batch</h3>
+
+      <p>
+        Before you spend one minute worrying about generalization, you prove the model can
+        <em>learn at all</em>. You take one tiny batch — a handful of examples — and you train on
+        only that, until the loss collapses toward zero. If it can't, you stop. Everything after
+        this gate is pointless until it passes.
+      </p>
+
+      <span class="code-cap">overfit_one_batch.py — the mandatory gate</span>
+      <pre><code><span class="c"># overfit one batch — loss must be able to hit ~0</span>
+<span class="k">for</span> step <span class="k">in</span> <span class="f">range</span>(<span class="n">500</span>):
+    loss = model(x_one_batch, y_one_batch)
+    loss.backward(); opt.step(); opt.zero_grad()
+<span class="c"># if this can't reach ~0, stop. capacity or plumbing is broken.</span></code></pre>
+
+      <p>
+        It is a tiny loop, and it is one of the most powerful tests in the recipe, because of
+        <em>what it rules out</em> when it fails.
+      </p>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          This single experiment cleanly partitions three otherwise-tangled failure classes. If the
+          model <em>can't</em> drive a handful of examples to zero loss, the cause is one of exactly
+          three things: <strong>(1) capacity / architecture</strong> — the model literally can't
+          represent the function; <strong>(2) optimization plumbing</strong> — the loss, learning
+          rate, or optimizer is broken so it won't descend; or <strong>(3) a data bug</strong> — the
+          labels don't correspond to the inputs, so there is nothing to fit. The same logic also
+          gives you a brutal piece of arithmetic: a model that cannot memorize eight examples will
+          never learn a million. It is a <strong>falsification test</strong> — it can't confirm the
+          model is good, but it can kill whole categories of bug at once, for almost no compute. In
+          a domain that hides its failures, you go out of your way to build experiments that fail
+          loudly. This is the cheapest one there is.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Make "<strong>overfit one batch to zero</strong>" a mandatory gate before any real
+          training run — non-negotiable, like a compile step. If the model can't memorize a tiny
+          batch, there is no point feeding it the full dataset; fix the capacity, the plumbing, or
+          the data first. Generalization is a question you have <em>earned the right to ask</em>
+          only after this passes.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 5. BACKWARD -->
+  <section class="wrap">
+    <article class="module anchor-h" id="backward">
+      <div class="module__tag"><b>Step 05</b> · gradients as a probe</div>
+      <h3>Use the backward pass as a debugger</h3>
+
+      <p>
+        Here the recipe turns a piece of math into an instrument. The worry is hidden coupling: in a
+        big tensor pipeline, information can leak across examples in a batch — or across time steps
+        in a sequence — through a broadcasting mistake or a stray reshape, and you'd never see it.
+        The fix is a trick. Construct the loss so it depends on <em>only one</em> example
+        <code>i</code> in the batch, run the backward pass, and check which inputs received a
+        gradient. The answer must be: <strong>example <code>i</code>, and nothing else</strong>.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 800 230" role="img" aria-label="A gradient probe: loss depends only on example i; gradients should flow back only to input i. A gradient appearing on input j reveals an illegal dependency.">
+          <text x="24" y="32" class="svg-dim">set loss = f(example i) only · backprop · watch where ∂loss flows</text>
+
+          <!-- input row -->
+          <text class="svg-dim" x="24" y="70" font-size="11">inputs (a batch)</text>
+          <rect class="svg-box" x="24"  y="80" width="70" height="44" rx="7"/>
+          <rect class="svg-box" x="104" y="80" width="70" height="44" rx="7"/>
+          <rect x="184" y="80" width="70" height="44" rx="7" fill="var(--amber-soft)" class="svg-stroke-amber"/>
+          <rect class="svg-box" x="264" y="80" width="70" height="44" rx="7"/>
+          <rect class="svg-box" x="344" y="80" width="70" height="44" rx="7"/>
+          <text class="svg-dim"   x="46"  y="107">x₀</text>
+          <text class="svg-dim"   x="126" y="107">x₁</text>
+          <text class="svg-amber" x="206" y="107">xᵢ</text>
+          <text class="svg-dim"   x="286" y="107">x₃</text>
+          <text class="svg-dim"   x="366" y="107">x₄</text>
+
+          <!-- model + loss -->
+          <line x1="470" y1="102" x2="540" y2="102" stroke="var(--line-strong)" stroke-width="2"/>
+          <polygon points="468,102 478,97 478,107" fill="var(--ink-faint)"/>
+          <rect class="svg-box" x="540" y="78" width="150" height="48" rx="9"/>
+          <text class="svg-label" x="560" y="107">loss = f(xᵢ)</text>
+
+          <!-- good gradient: back to i only -->
+          <path d="M 560 126 C 470 175, 300 175, 219 126" fill="none" class="svg-stroke-cyan" stroke-width="2"/>
+          <polygon points="219,124 230,128 224,136" class="svg-cyan"/>
+          <text class="svg-cyan" x="300" y="172" font-family="JetBrains Mono" font-size="12">✓ ∂loss/∂xᵢ ≠ 0</text>
+
+          <!-- bad gradient: leaks to j -->
+          <path d="M 545 126 C 360 205, 200 205, 129 126" fill="none" class="svg-stroke-amber" stroke-width="2" stroke-dasharray="5 5"/>
+          <polygon points="129,124 140,128 134,136" class="svg-amber"/>
+          <text class="svg-amber" x="150" y="202" font-family="JetBrains Mono" font-size="12">✗ ∂loss/∂x₁ ≠ 0  → illegal leak</text>
+        </svg>
+        <figcaption>Gradients are a causal probe. If perturbing the loss for example i moves any input j, there's a dependency that should not exist — and you've just made a silent bug loud.</figcaption>
+      </figure>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          A gradient <em>is</em> a measurement of causal dependence: <code>∂loss/∂x<sub>j</sub></code>
+          is precisely "how much does input <code>j</code> affect this loss." So if the loss was
+          built from example <code>i</code> alone, any non-zero gradient landing on example
+          <code>j ≠ i</code> is direct evidence that <code>j</code> leaks into <code>i</code>'s
+          computation — through the batch dimension, the time dimension, a botched broadcast.
+          Nothing else in your code would reveal this; the forward pass looks perfect and the loss
+          looks fine. By running the network <em>backward</em>, you convert an invisible structural
+          bug into a single number that is supposed to be zero and isn't. This is the
+          <a href="mental-os.html#leaks">leaky-abstractions move</a> made operational: don't trust
+          the tidy interface — drop one level down, to the gradient, where the bug actually lives,
+          and build a test that fails loudly if your assumption is wrong.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          When a pipeline "looks fine" but you're not <em>sure</em> it's free of cross-contamination,
+          don't reassure yourself by reading the code — construct a <strong>test that would fail
+          loudly if your assumption is wrong</strong>. The gradient probe is the template: pick the
+          property you're relying on (no leakage across examples / time), find a quantity that must
+          be exactly zero if it holds, and check it. Manufacture the alarm; don't trust the silence.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 6. THROUGHPUT -->
+  <section class="wrap">
+    <article class="module anchor-h" id="throughput">
+      <div class="module__tag"><b>Step 06</b> · the empirical loop</div>
+      <h3>Progress ∝ experimental throughput; sort by loss</h3>
+
+      <p>
+        Step back from any single run and you reach his theory of the whole field. Deep learning is
+        empirical — you cannot derive the answer, you can only <em>find</em> it — so your rate of
+        progress is governed by how many cheap experiments you can launch, watch, and read per day.
+        Not by how clever any one idea is.
+      </p>
+
+      <div class="quote">
+        <p>Because deep learning is so empirical, success in it is to a large extent proportional to
+        raw experimental throughput — the ability to babysit a large number of experiments at once,
+        staring at plots and tweaking/re-launching what works.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <p>
+        And within that loop, he names the single most valuable diagnostic — the one that reliably
+        pays off. Don't average the errors; <em>rank</em> them.
+      </p>
+
+      <div class="quote quote--cyan">
+        <p>When you sort your dataset descending by loss you are guaranteed to find something
+        unexpected, strange and helpful.</p>
+        <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+      </div>
+
+      <div class="callout callout--warn">
+        <span class="callout__label">⚠ the failure mode</span>
+        <p>
+          High throughput has a characteristic way of going wrong, and he named that too. The danger
+          isn't running too many experiments — it's getting hypnotized by the ones you're running.
+        </p>
+        <div class="quote" style="margin:14px 0 0">
+          <p>Loss addiction: self-destructive behavior of obsessively watching &amp; reading into
+          tiny fluctuations in loss functions of running experiments.</p>
+          <cite><a href="https://karpathy.ai/tweets.html" target="_blank" rel="noopener">Karpathy, curated tweets</a></cite>
+        </div>
+        <p style="margin-top:14px">
+          The discipline is the opposite of attention: <strong>launch the experiment, then go do
+          something that actually moves the needle</strong> while it runs. Staring at a live loss
+          curve feels like work and reading meaning into its jitter is noise-chasing. Throughput is
+          the goal precisely <em>because</em> no single run deserves your full gaze.
+        </p>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          In an empirical field, the search space is too large and too non-intuitive to reason your
+          way across — you can only <em>sample</em> it, and the faster you sample, the faster you
+          move. So the binding constraint on progress isn't insight, it's iteration speed; anything
+          that makes an experiment cheaper to launch and read buys you more of the only thing that
+          matters. "Sort by loss" then concentrates your scarcest resource — human attention — on
+          exactly the examples where the model is <em>most wrong</em>, which is, not coincidentally,
+          where both the bugs and the insights live. An average hides the outliers; the ranking
+          hands them to you. It is <a href="mental-os.html#data">becoming one with the data</a> again,
+          but aimed by the model's own errors.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          Invest in making experiments <strong>cheap to launch and read</strong> — logging, plots,
+          fixed seeds, one-command reruns. That infrastructure is not overhead; it is the thing that
+          sets your slope. Then make your default diagnostic <strong>sort by loss and read the worst
+          50 by hand</strong>. And kick the loss addiction: fire the run, walk away, let throughput —
+          not vigilance — do the work.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== 7. LADDER -->
+  <section class="wrap">
+    <article class="module anchor-h" id="ladder">
+      <div class="module__tag"><b>Step 07</b> · compress to the core</div>
+      <h3>Compress to the core: the build-from-scratch ladder</h3>
+
+      <p>
+        The last step is where his craft and his teaching turn out to be a single act. The way he
+        understands the modern stack is the same way he teaches it: <strong>rebuild it from
+        scratch</strong>, one layer at a time, where each successive project <em>removes</em> a
+        layer of magic instead of adding a feature. It is a ladder, and you climb it downward — into
+        the machine.
+      </p>
+
+      <div class="ladder">
+        <div class="rung">
+          <span class="step">micrograd</span>
+          <div>
+            <b>Scalar autograd in ~100 lines — backprop, demystified</b>
+            <p>A tiny reverse-mode autodiff engine over a dynamically built graph, with a small neural-net library on top. The atom that sits underneath all of PyTorch, laid bare. Once you've written backprop on scalars, it is never magic again.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">makemore</span>
+          <div>
+            <b>One hackable file, bigram → MLP → RNN → Transformer — the language model, demystified</b>
+            <p>A single file that climbs from a literal bigram count table all the way to a Transformer, one commit at a time, so you watch the language model assemble itself from the simplest possible thing.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">nanoGPT</span>
+          <div>
+            <b>~300 + ~300 lines that actually train a real GPT — scale, demystified</b>
+            <p>Not a toy: a lean, fast repo that reproduces GPT-2-class training. By his own description it "prioritizes teeth over education" — small enough to read in an afternoon, real enough to ship.</p>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="step">llm.c</span>
+          <div>
+            <b>The whole thing in ~1,000 lines of raw C/CUDA — the framework itself, demystified</b>
+            <p>LLM training with no framework at all: no PyTorch, no Python. The final rung removes the last black box — the framework you'd been standing on — and shows the metal underneath.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p>A tiny Autograd engine (with a bite! :)). Implements backpropagation (reverse-mode
+        autodiff) over a dynamically built DAG and a small neural networks library on top of it with
+        a PyTorch-like API.</p>
+        <cite><a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">micrograd README</a></cite>
+      </div>
+
+      <div class="quote quote--cyan">
+        <p>GPT is not a complicated model and this implementation is appropriately about 300 lines of
+        code.</p>
+        <cite><a href="https://github.com/karpathy/minGPT" target="_blank" rel="noopener">minGPT README</a></cite>
+      </div>
+
+      <div class="quote quote--violet">
+        <p>LLM training in simple, raw C/CUDA with no need for 245MB of PyTorch or 107MB of cPython.</p>
+        <cite><a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">llm.c README</a></cite>
+      </div>
+
+      <div class="callout callout--mech">
+        <span class="callout__label">◆ mechanism — why it works</span>
+        <p style="margin:0">
+          This is teaching by <strong>subtraction</strong>. Each rung deletes exactly one
+          abstraction — first the autograd engine, then the language model, then the framework — so
+          that by the end of the climb, <em>nothing in the stack is magic</em>, because you have
+          personally rebuilt every layer beneath your feet. And the smallness is not a stylistic
+          choice; it is the proof. <strong>Compression is the test of understanding</strong>
+          (<a href="mental-os.html#compression">primitive 01</a>): if a real GPT genuinely fits in
+          ~300 readable lines, then GPT is genuinely <em>not</em> complicated — and the act of
+          making it that small is what forces you to know which lines are essential and which were
+          scaffolding. You cannot shrink what you do not understand. So the tiny implementation is
+          simultaneously the lesson, the evidence that the lesson is true, and the moment you stop
+          renting the idea and start owning it.
+        </p>
+      </div>
+
+      <div class="callout callout--install">
+        <span class="callout__label">▶ install this</span>
+        <p style="margin:0">
+          To truly learn any system you depend on, <strong>climb your own ladder</strong>: rebuild a
+          faithful toy of each layer beneath it, one at a time, until no layer is a black box. Start
+          one level down from where you're comfortable and write it from a blank file — no peeking.
+          The rungs that compress cleanly are the ones you understand; the rungs that fight back are
+          your real gaps, and that is exactly where to keep climbing.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===================================================== CLOSING -->
+  <section class="wrap">
+    <div class="measure">
+      <p>
+        Read top to bottom, the seven steps are not seven tips — they are one idea applied seven
+        times. Because the system fails silently, you manufacture the alarms it refuses to give you:
+        you look at the data so you know what sane looks like, you build a rig of known-correct
+        anchors so surprises become attributable, you gate on a test that kills whole bug-classes at
+        once, you turn the gradient itself into a leak detector, you crank experimental throughput
+        and let the worst examples point the way, and finally you compress the whole stack to a size
+        small enough to <em>prove</em> you understand it. That is the <a href="mental-os.html">Mental
+        OS</a> — empiricism, leaky abstractions, compression — instantiated as a literal engineering
+        protocol. The same temperament that makes him a relentless debugger is what produces his
+        read on the technology itself: bullish on the paradigm, allergic to the demo, calibrated by
+        what the data actually does. That worldview is the next room —
+        <a href="ai-worldview.html">His Mental Models of AI</a>.
+      </p>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="problem-finding.html"><span class="k">← prev</span><span class="t">How He Finds Problems</span></a>
+      <a class="next" href="ai-worldview.html"><span class="k">next →</span><span class="t">His Mental Models of AI</span></a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:14px"><span class="dot"></span>becoming_<b>karpathy</b></a>
+      <p>A field guide to how Andrej Karpathy thinks, built from his primary sources.</p>
+    </div>
+    <div class="foot__nav">
+      <div class="foot__col">
+        <h5>The rooms</h5>
+        <a href="mental-os.html">Mental OS</a>
+        <a href="how-he-learns.html">How He Learns</a>
+        <a href="problem-finding.html">Finding Problems</a>
+        <a href="debugging-and-craft.html">Debug &amp; Build</a>
+        <a href="ai-worldview.html">AI Worldview</a>
+      </div>
+      <div class="foot__col">
+        <h5>Go deeper</h5>
+        <a href="sources.html">Primary Sources</a>
+        <a href="https://karpathy.ai/" target="_blank" rel="noopener">karpathy.ai ↗</a>
+        <a href="https://karpathy.github.io/" target="_blank" rel="noopener">Blog ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
